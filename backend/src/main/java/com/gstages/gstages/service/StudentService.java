@@ -1,0 +1,52 @@
+package com.gstages.gstages.service;
+
+import com.gstages.gstages.dto.StudentDTO;
+import com.gstages.gstages.entity.Student;
+import com.gstages.gstages.exception.StudentNotFoundException;
+import com.gstages.gstages.repository.StudentRepository;
+import com.gstages.gstages.util.DtoConverter;
+import jakarta.persistence.EntityNotFoundException;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+import java.util.stream.Collectors;
+
+@Service
+public class StudentService {
+
+    @Autowired
+    private StudentRepository studentRepository;
+
+    public List<StudentDTO> getAllStudents() {
+        List<Student> students = studentRepository.findAll();
+        return students.stream()
+                .map(DtoConverter::convertStudentToDto)
+                .collect(Collectors.toList());
+    }
+
+    public StudentDTO addStudent(StudentDTO studentDTO) {
+        Student student = DtoConverter.convertStudentToEntity(studentDTO);
+        Student savedStudent = studentRepository.save(student);
+        return DtoConverter.convertStudentToDto(savedStudent);
+    }
+
+    public StudentDTO getStudentById(Long id) {
+        try {
+            Student student = studentRepository.getReferenceById(id);
+            return DtoConverter.convertStudentToDto(student);
+        } catch (EntityNotFoundException e) {
+            throw new StudentNotFoundException(id);
+        }
+    }
+
+    public StudentDTO updateStudent(StudentDTO studentDto) {
+        Student student = DtoConverter.convertStudentToEntity(studentDto);
+        Student updatedStudent = studentRepository.save(student);
+        return DtoConverter.convertStudentToDto(updatedStudent);
+    }
+
+    public void removeStudent(Long id) {
+        studentRepository.deleteById(id);
+    }
+}
