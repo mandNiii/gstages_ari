@@ -1,0 +1,81 @@
+# ---- BACK-END (Spring Boot/Java) ----
+
+# Maven target directory
+/target/
+
+# Eclipse and IntelliJ IDEA specific files
+/.idea/
+/*.iml
+/*.ipr
+/.project
+/.classpath
+/.settings/
+/.vscode/
+/*.log
+
+# MacOS system files
+.DS_Store
+
+# Maven-specific
+/.mvn/
+mvnw
+mvnw.cmd
+
+# Logs
+/log/
+
+# Temp and build files
+/tmp/
+/build/
+/out/
+
+# Generated files
+*.class
+*.jar
+*.war
+*.ear
+
+# Spring Boot specific
+/*.h2.db
+/*.mv.db
+/*.mv.lck
+/db/
+/db.mv.db
+/db.trace.db
+/*.trace.db
+
+# Security and credentials
+*.keystore
+*.p12
+*.pem
+
+# Configuration files
+/application.properties
+/application.yml
+
+# ---- FRONT-END (React/JavaScript) ----
+
+# Node modules
+/node_modules/
+
+# Build directories
+/dist/
+/coverage/
+
+# Dependency directories
+/npm-debug.log*
+/yarn-error.log*
+
+# Logs
+/logs
+*.log
+
+# Editor directories and files
+/*.suo
+/*.ntvs*
+/*.njsproj
+/*.sln
+
+# ESLint and Prettier
+/.eslintcache
+/.prettiercache
