@@ -60,15 +60,18 @@ mvnw.cmd
 
 # Build directories
 /dist/
+
+# Parcel or Webpack cache (if applicable)
+/.cache/
+/.parcel-cache/
+
+# Coverage (for code coverage reports)
 /coverage/
 
-# Dependency directories
-/npm-debug.log*
-/yarn-error.log*
-
-# Logs
-/logs
-*.log
+# Debug logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
 
 # Editor directories and files
 /*.suo
@@ -76,6 +79,13 @@ mvnw.cmd
 /*.njsproj
 /*.sln
 
-# ESLint and Prettier
+# ESLint and Prettier caches
 /.eslintcache
 /.prettiercache
+
+# Generated files in the public directory
+/public/manifest.json
+/public/robots.txt
+
+# Production environment files
+.env.production
