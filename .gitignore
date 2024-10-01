@@ -84,8 +84,7 @@ yarn-error.log*
 /.prettiercache
 
 # Generated files in the public directory
-/public/manifest.json
-/public/robots.txt
+/public
 
 # Production environment files
 .env.production
