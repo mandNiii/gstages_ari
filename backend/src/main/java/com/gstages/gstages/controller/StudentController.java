@@ -1,8 +1,8 @@
 package com.gstages.gstages.controller;
 
 import com.gstages.gstages.dto.StudentDTO;
-import com.gstages.gstages.service.StudentService;
 
+import com.gstages.gstages.service.StudentService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
