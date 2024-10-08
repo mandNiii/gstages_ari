@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import StudentService from './service/StudentService';
-import './StudentList.css';
 import '../List.css'
 
 
