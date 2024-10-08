@@ -4,10 +4,12 @@ import com.gstages.stage.Stage;
 import com.gstages.stage.StageDTO;
 import com.gstages.student.Student;
 import com.gstages.student.StudentDTO;
-import lombok.experimental.UtilityClass;
 
-@UtilityClass
-public class DtoConverter {
+public final class DtoConverter {
+
+    private  DtoConverter() {
+        //Utility class
+    }
 
     public static StudentDTO convertStudentToDto(Student student) {
         StudentDTO studentDTO = new StudentDTO();
