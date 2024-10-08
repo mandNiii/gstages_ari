@@ -1,12 +1,23 @@
 import React from 'react';
-import StudentList from './components/student/StudentList';
+import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
+import Navbar from './components/Navbar';
+import Home from './components/Home'
+import StudentList from "./components/student/StudentList";
+import StageList from "./components/stage/StageList";
 
-function App() {
-  return (
-      <div className="App">
-        <StudentList />
-      </div>
-  );
-}
+const App = () => {
+    return (
+        <Router>
+            <div>
+                <Navbar />
+                <Routes>
+                    <Route path="/" element={<Home />} />
+                    <Route path="/students" element={<StudentList />} />
+                    <Route path="/stages" element={<StageList />} />
+                </Routes>
+            </div>
+        </Router>
+    );
+};
 
 export default App;

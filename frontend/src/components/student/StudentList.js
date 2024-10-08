@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import StudentService from './StudentService';
+import StudentService from './service/StudentService';
+import './StudentList.css';
+import '../List.css'
 
 
 const StudentList = () => {
@@ -7,6 +9,7 @@ const StudentList = () => {
     const [students, setStudents] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
+    const [selectedStudentId, setSelectedStudentId] = useState(null);
 
     useEffect(() => {
         StudentService.getAllStudents()
@@ -20,18 +23,49 @@ const StudentList = () => {
         }); 
     }, [] );
 
+    const handleShowId = (id) => {
+        setSelectedStudentId(selectedStudentId === id ? null : id);
+    };
+
+    const handleDelete = (id) => {
+        StudentService.deleteStudent(id)
+            .then(() => {
+                setStudents(students.filter(student => student.id !== id));
+            })
+            .catch(error => {
+                setError(`Error while trying to delete the student ${id}`);
+            });
+    };
+
+    if (loading) return <p>Chargement en cours...</p>;
+    if (error) return <p>{error}</p>;
+
     return (
-        <div>
-            <h1>Liste des étudiants</h1>
-            <ul>
-                <u1>    
-                    {students.map(student => (
-                        <li key = {student.id}>
-                            {student.firstName} {student.lastName}
-                        </li>
-                    ))}
-                </u1>
-            </ul>
+        <div className="list-container">
+            {students.map(student => (
+                <div key={student.id} className="list-item">
+                    <div className="item-header">
+                        <h2>{student.firstName} {student.lastName}</h2>
+                        <div className="button-group">
+                            <button
+                                className="button button-show"
+                                onClick={() => handleShowId(student.id)}>
+                                {selectedStudentId === student.id ? "Masquer" : "Afficher"}
+                            </button>
+                            <button
+                                className="button button-delete"
+                                onClick={() => handleDelete(student.id)}>
+                                Supprimer
+                            </button>
+                        </div>
+                    </div>
+                    {selectedStudentId === student.id && (
+                        <div className="item-details">
+                            ID : {student.id}
+                        </div>
+                    )}
+                </div>
+            ))}
         </div>
     );
 };
