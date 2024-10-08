@@ -1,11 +1,7 @@
-package com.gstages.gstages.impl;
+package com.gstages.stage;
 
-import com.gstages.gstages.dto.StageDTO;
-import com.gstages.gstages.entity.Stage;
-import com.gstages.gstages.exception.StageNotFoundException;
-import com.gstages.gstages.repository.StageRepository;
-import com.gstages.gstages.service.StageService;
-import com.gstages.gstages.util.DtoConverter;
+import com.gstages.exception.StageNotFoundException;
+import com.gstages.util.DtoConverter;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;

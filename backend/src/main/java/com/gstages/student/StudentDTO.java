@@ -1,4 +1,4 @@
-package com.gstages.gstages.dto;
+package com.gstages.student;
 
 import lombok.Getter;
 import lombok.Setter;

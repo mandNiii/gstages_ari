@@ -1,9 +1,9 @@
-package com.gstages.gstages.util;
+package com.gstages.util;
 
-import com.gstages.gstages.dto.StageDTO;
-import com.gstages.gstages.dto.StudentDTO;
-import com.gstages.gstages.entity.Stage;
-import com.gstages.gstages.entity.Student;
+import com.gstages.stage.Stage;
+import com.gstages.stage.StageDTO;
+import com.gstages.student.Student;
+import com.gstages.student.StudentDTO;
 import lombok.experimental.UtilityClass;
 
 @UtilityClass

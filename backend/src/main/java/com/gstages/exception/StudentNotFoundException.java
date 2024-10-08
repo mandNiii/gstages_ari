@@ -1,4 +1,4 @@
-package com.gstages.gstages.exception;
+package com.gstages.exception;
 
 public class StudentNotFoundException extends RuntimeException {
     public StudentNotFoundException(Long id) {

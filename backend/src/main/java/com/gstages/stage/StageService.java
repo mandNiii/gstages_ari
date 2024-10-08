@@ -1,6 +1,4 @@
-package com.gstages.gstages.service;
-
-import com.gstages.gstages.dto.StageDTO;
+package com.gstages.stage;
 
 import java.util.List;
 

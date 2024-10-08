@@ -1,6 +1,4 @@
-package com.gstages.gstages.service;
-
-import com.gstages.gstages.dto.StudentDTO;
+package com.gstages.student;
 
 import java.util.List;
 

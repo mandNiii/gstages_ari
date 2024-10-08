@@ -1,11 +1,7 @@
-package com.gstages.gstages.impl;
+package com.gstages.student;
 
-import com.gstages.gstages.dto.StudentDTO;
-import com.gstages.gstages.entity.Student;
-import com.gstages.gstages.exception.StudentNotFoundException;
-import com.gstages.gstages.repository.StudentRepository;
-import com.gstages.gstages.service.StudentService;
-import com.gstages.gstages.util.DtoConverter;
+import com.gstages.exception.StudentNotFoundException;
+import com.gstages.util.DtoConverter;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;

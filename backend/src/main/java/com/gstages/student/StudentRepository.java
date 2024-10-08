@@ -1,6 +1,5 @@
-package com.gstages.gstages.repository;
+package com.gstages.student;
 
-import com.gstages.gstages.entity.Student;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface StudentRepository extends JpaRepository<Student, Long> {}

@@ -1,4 +1,4 @@
-package com.gstages.gstages.exception;
+package com.gstages.exception;
 
 public class StageNotFoundException extends RuntimeException {
     public StageNotFoundException(Long id) {
