@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Service
@@ -26,6 +27,9 @@ public class StageServiceImpl implements StageService {
     @Override
     public StageDTO addStage(StageDTO stageDTO) {
         Stage stage = DtoConverter.convertStageToEntity(stageDTO);
+        if (doesStageExist(stage.getName(), stage.getDescription())) {
+            throw new IllegalArgumentException("An internship with the same name and description already exists");
+        }
         Stage savedStage = stageRepository.save(stage);
         return DtoConverter.convertStageToDto(savedStage);
     }
@@ -50,5 +54,11 @@ public class StageServiceImpl implements StageService {
     @Override
     public void removeStage(Long id) {
         stageRepository.deleteById(id);
+    }
+
+    @Override
+    public boolean doesStageExist(String name, String description) {
+        Optional<Stage> existingStage = stageRepository.findByNameAndDescription(name, description);
+        return existingStage.isPresent();
     }
 }

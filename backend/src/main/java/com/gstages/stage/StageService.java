@@ -14,4 +14,6 @@ public interface StageService {
 
     void removeStage(Long id);
 
+    boolean doesStageExist(String name, String description);
+
 }

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import StudentService from './service/StudentService';
 import '../List.css'
+import StudentForm from "./StudentForm";
 
 
 const StudentList = () => {
@@ -16,7 +17,7 @@ const StudentList = () => {
             setStudents(data);
             setLoading(false);
         })
-        .catch(error => {
+        .catch(() => {
             setError("Unable to get the students list");
             setLoading(false);
         }); 
@@ -31,9 +32,13 @@ const StudentList = () => {
             .then(() => {
                 setStudents(students.filter(student => student.id !== id));
             })
-            .catch(error => {
+            .catch(() => {
                 setError(`Error while trying to delete the student ${id}`);
             });
+    };
+
+    const handleStudentAdded = (newStudent) => {
+        setStudents([...students, newStudent]);
     };
 
     if (loading) return <p>Chargement en cours...</p>;
@@ -65,6 +70,7 @@ const StudentList = () => {
                     )}
                 </div>
             ))}
+            <StudentForm onStudentAdded={handleStudentAdded} />
         </div>
     );
 };

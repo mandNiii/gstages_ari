@@ -41,10 +41,10 @@ public class StageController {
         stageService.removeStage(id);
     }
 
-
-
-
-
-
+    @GetMapping("/exists")
+    @ResponseBody
+    public boolean doesStageExist(@RequestParam String name, @RequestParam String description) {
+        return stageService.doesStageExist(name, description);
+    }
 
 }

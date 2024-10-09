@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import StageService from "./service/StageService";
 import '../List.css'
+import StageForm from "./StageForm";
 
 const StageList = () => {
 
@@ -15,7 +16,7 @@ const StageList = () => {
                 setStages(data);
                 setLoading(false);
             })
-            .catch(error => {
+            .catch(() => {
                 setError("Unable to get the stages list");
                 setLoading(false);
             });
@@ -30,9 +31,13 @@ const StageList = () => {
             .then(() => {
                 setStages(stages.filter(student => student.id !== id));
             })
-            .catch(error => {
+            .catch(() => {
                 setError(`Error while trying to delete the stage ${id}`);
             });
+    };
+
+    const handleStageAdded = (newStage) => {
+        setStages([...stages, newStage]);
     };
 
     if (loading) return <p>Chargement en cours...</p>;
@@ -65,6 +70,7 @@ const StageList = () => {
                     )}
                 </div>
             ))}
+            <StageForm onStageAdded={handleStageAdded} />
         </div>
     );
 };
