@@ -8,6 +8,8 @@ import jakarta.persistence.Id;
 @Entity
 public class Stage {
 
+    public Stage() {}
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;

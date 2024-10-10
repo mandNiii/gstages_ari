@@ -4,6 +4,8 @@ import com.gstages.stage.Stage;
 import com.gstages.stage.StageDTO;
 import com.gstages.student.Student;
 import com.gstages.student.StudentDTO;
+import com.gstages.user.AppUser;
+import com.gstages.user.AppUserDTO;
 
 public final class DtoConverter {
 
@@ -41,6 +43,11 @@ public final class DtoConverter {
         stage.setDescription(stageDTO.getDescription());
         stage.setName(stageDTO.getName());
         return stage;
+    }
+
+    public static AppUserDTO convertUserEntityToDto(AppUser appUser) {
+        return new AppUserDTO(appUser.getId(), appUser.getFirstName(),
+                appUser.getLastName(), appUser.getEmail(), appUser.getRole());
     }
 
 }

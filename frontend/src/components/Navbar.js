@@ -1,7 +1,14 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import {useAuth} from "./auth/AuthContext";
 
 const Navbar = () => {
+
+    const { isAuthenticated, logout } = useAuth();
+    const handleLogout = () => {
+        logout();
+    };
+
     return (
         <nav className="navbar navbar-expand-lg navbar-dark bg-dark">
             <div className="container-fluid">
@@ -22,6 +29,14 @@ const Navbar = () => {
                             <Link className="nav-link" to="/stages">Stages</Link>
                         </li>
                     </ul>
+                    {isAuthenticated && (
+                        <button
+                            className="btn btn-outline-light ms-auto"
+                            onClick={handleLogout}
+                        >
+                            Logout
+                        </button>
+                    )}
                 </div>
             </div>
         </nav>

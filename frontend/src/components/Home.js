@@ -1,10 +1,11 @@
 import React from 'react';
+import '../Home.css'
 
 const Home = () => {
     return (
-        <div>
-            <h1>Bienvenue sur la page d'accueil</h1>
-            <p>Gstages 2024.</p>
+        <div className="home-container">
+            <h1>Gstages 2024</h1>
+            <p>Bienvenue sur la page d'accueil</p>
         </div>
     );
 };
