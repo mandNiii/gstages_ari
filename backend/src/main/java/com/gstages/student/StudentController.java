@@ -12,8 +12,11 @@ import java.util.List;
 @CrossOrigin(origins = "http://localhost:3000")
 public class StudentController {
 
-    @Autowired
-    private StudentService studentService;
+    private final StudentService studentService;
+
+    public StudentController(StudentService studentService) {
+        this.studentService = studentService;
+    }
 
     @GetMapping
     public List<StudentDTO> getAllStudents() {

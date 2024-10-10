@@ -1,8 +1,8 @@
 package com.gstages.user;
 
 import com.gstages.login.LoginRequest;
-import com.gstages.util.DtoConverter;
-import com.gstages.util.TokenUtil;
+import com.gstages.utils.DtoConverter;
+import com.gstages.utils.TokenUtil;
 import org.springframework.stereotype.Service;
 
 import java.util.HashMap;

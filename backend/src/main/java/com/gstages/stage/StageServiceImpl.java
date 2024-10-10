@@ -1,7 +1,7 @@
 package com.gstages.stage;
 
 import com.gstages.exception.StageNotFoundException;
-import com.gstages.util.DtoConverter;
+import com.gstages.utils.DtoConverter;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -13,8 +13,11 @@ import java.util.stream.Collectors;
 @Service
 public class StageServiceImpl implements StageService {
 
-    @Autowired
-    StageRepository stageRepository;
+    private final StageRepository stageRepository;
+
+    public StageServiceImpl(StageRepository stageRepository) {
+        this.stageRepository = stageRepository;
+    }
 
     @Override
     public List<StageDTO> getAllStages() {

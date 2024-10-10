@@ -12,8 +12,11 @@ import java.util.List;
 @CrossOrigin(origins = "http://localhost:3000")
 public class StageController {
 
-    @Autowired
-    StageService stageService;
+    private final StageService stageService;
+
+    public StageController(StageService stageService) {
+        this.stageService = stageService;
+    }
 
     @GetMapping
     public List<StageDTO> getAllStages() {

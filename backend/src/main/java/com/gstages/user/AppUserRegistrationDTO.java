@@ -1,5 +1,9 @@
 package com.gstages.user;
 
+/**
+ * DTO class for AppUserEntity but with password this time.
+ * We need it for registration.
+ */
 public class AppUserRegistrationDTO {
 
     private String firstName;

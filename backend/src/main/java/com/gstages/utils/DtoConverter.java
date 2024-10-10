@@ -1,4 +1,4 @@
-package com.gstages.util;
+package com.gstages.utils;
 
 import com.gstages.stage.Stage;
 import com.gstages.stage.StageDTO;

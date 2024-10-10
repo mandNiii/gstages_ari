@@ -1,4 +1,4 @@
-package com.gstages.util;
+package com.gstages.utils;
 
 import java.util.Base64;
 
