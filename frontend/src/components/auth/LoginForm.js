@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import AuthService from './service/AuthService'
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from './AuthContext';
-import '../List.css';
+import '../Form.css';
 
 const LoginForm = ({ onLogin }) => {
     const [email, setEmail] = useState('');
@@ -18,35 +18,47 @@ const LoginForm = ({ onLogin }) => {
             login();
             navigate('/');
         } catch (error) {
-            setError("Error during the login, please try again")
+            setError(error.message);
         }
     };
 
+    const handleRegister = () => {
+        navigate('/register');
+    };
+
+
     return (
-        <div className="student-form">
-            <h2>Login</h2>
-            {error && <div className="error-message">{error}</div>}
-            <form onSubmit={handleSubmit}>
-                <div className="form-group">
-                    <label>Email</label>
-                    <input
-                        type="email"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        required
-                    />
-                </div>
-                <div className="form-group">
-                    <label>Password</label>
-                    <input
-                        type="password"
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        required
-                    />
-                </div>
-                <button type="submit" className="button-submit">Login</button>
-            </form>
+        <div className="centered-form-container">
+            <div className="centered-form">
+                <h2>Login</h2>
+                {error && <div className="error-message">{error}</div>}
+                <form onSubmit={handleSubmit}>
+                    <div className="form-group">
+                        <label>Email</label>
+                        <input
+                            type="email"
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                            required
+                        />
+                    </div>
+                    <div className="form-group">
+                        <label>Password</label>
+                        <input
+                            type="password"
+                            value={password}
+                            onChange={(e) => setPassword(e.target.value)}
+                            required
+                        />
+                    </div>
+                    <div className="button-group">
+                        <button type="submit" className="button-submit">Login</button>
+                        <button type="button" className="button-register" onClick={handleRegister}>
+                            Register
+                        </button>
+                    </div>
+                </form>
+            </div>
         </div>
     );
 

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import StudentService from './service/StudentService';
-import '../List.css'
+import '../Form.css'
 import StudentForm from "./StudentForm";
 
 
@@ -45,34 +45,37 @@ const StudentList = () => {
     if (error) return <p>{error}</p>;
 
     return (
-        <div className="list-container">
-            {students.map(student => (
-                <div key={student.id} className="list-item">
-                    <div className="item-header">
-                        <h2>{student.firstName} {student.lastName}</h2>
-                        <div className="button-group">
-                            <button
-                                className="button button-show"
-                                onClick={() => handleShowId(student.id)}>
-                                {selectedStudentId === student.id ? "Masquer" : "Afficher"}
-                            </button>
-                            <button
-                                className="button button-delete"
-                                onClick={() => handleDelete(student.id)}>
-                                Supprimer
-                            </button>
+        <div className="container">
+            <div className="list-container">
+                {students.map(student => (
+                    <div key={student.id} className="list-item">
+                        <div className="item-header">
+                            <h2>{student.firstName} {student.lastName}</h2>
+                            <div className="button-group">
+                                <button
+                                    className="button button-show"
+                                    onClick={() => handleShowId(student.id)}>
+                                    {selectedStudentId === student.id ? "Masquer" : "Afficher"}
+                                </button>
+                                <button
+                                    className="button button-delete"
+                                    onClick={() => handleDelete(student.id)}>
+                                    Supprimer
+                                </button>
+                            </div>
                         </div>
+                        {selectedStudentId === student.id && (
+                            <div className="item-details">
+                                <p>ID : {student.id}</p>
+                            </div>
+                        )}
                     </div>
-                    {selectedStudentId === student.id && (
-                        <div className="item-details">
-                            ID : {student.id}
-                        </div>
-                    )}
-                </div>
-            ))}
-            <StudentForm onStudentAdded={handleStudentAdded} />
+                ))}
+                <StudentForm onStudentAdded={handleStudentAdded} />
+            </div>
         </div>
     );
+
 };
 
 export default StudentList;

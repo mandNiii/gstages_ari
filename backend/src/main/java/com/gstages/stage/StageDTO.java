@@ -6,6 +6,15 @@ public class StageDTO {
     private String name;
     private String description;
 
+    private Long enterpriseId;
+
+    public StageDTO(Long id, String name, String description, Long enterpriseId) {
+        this.id = id;
+        this.name = name;
+        this.description = description;
+        this.enterpriseId = enterpriseId;
+    }
+
     public Long getId() {
         return id;
     }
@@ -28,6 +37,14 @@ public class StageDTO {
 
     public void setDescription(String description) {
         this.description = description;
+    }
+
+    public Long getEnterpriseId() {
+        return enterpriseId;
+    }
+
+    public void setEnterpriseId(Long enterpriseId) {
+        this.enterpriseId = enterpriseId;
     }
 
 }

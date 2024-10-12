@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { handleError } from "../../utils/ApiUtils";
 
 const API_URL = 'http://localhost:8080/api/users';
 
@@ -7,8 +8,7 @@ const register = async (userData) => {
         const response = await axios.post(`${API_URL}/register`, userData);
         return response.data;
     } catch (error) {
-        console.error('Error during registration:', error);
-        throw error;
+        handleError(error, "register");
     }
 };
 
@@ -17,8 +17,7 @@ const login = async (email, password) => {
         const response = await axios.post(`${API_URL}/login`, { email, password });
         return response.data;
     } catch (error) {
-        console.error('Login error:', error);
-        throw new Error('Invalid credentials');
+        handleError(error, "login");
     }
 };
 

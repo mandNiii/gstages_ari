@@ -8,6 +8,7 @@ import LoginForm from "./components/auth/LoginForm";
 import RegisterForm from "./components/auth/RegisterForm";
 import { AuthProvider } from './components/auth/AuthContext';
 import PrivateRoute from './components/auth/PrivateRoute';
+import EnterpriseList from "./components/enterprise/EnterpriseList";
 
 const App = () => {
     return (
@@ -29,6 +30,10 @@ const App = () => {
                         <Route
                             path="/stages"
                             element={<PrivateRoute element={<StageList />} />}
+                        />
+                        <Route
+                            path="/enterprises"
+                            element={<PrivateRoute element={<EnterpriseList />} />}
                         />
                     </Routes>
                 </div>

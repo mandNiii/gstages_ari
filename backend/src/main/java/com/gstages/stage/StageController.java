@@ -1,6 +1,7 @@
 package com.gstages.stage;
 
-import org.springframework.beans.factory.annotation.Autowired;
+import com.gstages.exception.UnifedExceptionForFront;
+import jakarta.persistence.EntityNotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -9,7 +10,6 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/stages")
-@CrossOrigin(origins = "http://localhost:3000")
 public class StageController {
 
     private final StageService stageService;
@@ -19,29 +19,59 @@ public class StageController {
     }
 
     @GetMapping
-    public List<StageDTO> getAllStages() {
-        return stageService.getAllStages();
+    public ResponseEntity<?> getAllStages() {
+        List<StageDTO> allStages = stageService.getAllStages();
+        return ResponseEntity.status(HttpStatus.OK).body(allStages);
     }
 
     @GetMapping("/{id}")
-    public StageDTO getStageById(@PathVariable Long id) {
-        return stageService.getStageById(id);
+    public ResponseEntity<?> getStageById(@PathVariable Long id) {
+        try {
+            StageDTO stage = stageService.getStageById(id);
+            return new ResponseEntity<>(stage, HttpStatus.OK);
+        } catch (EntityNotFoundException e) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
+        }
+    }
+
+    @GetMapping("/{id}/name")
+    public ResponseEntity<?> getStageNameById(@PathVariable Long id) {
+        try {
+            StageDTO stageDTO = stageService.getStageById(id);
+            return new ResponseEntity<>(stageDTO.getName(), HttpStatus.OK);
+        } catch (EntityNotFoundException e) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
+        }
     }
 
     @PutMapping
-    public StageDTO updateStage(@RequestBody StageDTO stageDTO) {
-        return stageService.updateStage(stageDTO);
+    public ResponseEntity<?> updateStage(@RequestBody StageDTO stageDTO) {
+        try {
+            StageDTO updatedEntity = stageService.updateStage(stageDTO);
+            return new ResponseEntity<>(updatedEntity, HttpStatus.OK);
+        } catch (EntityNotFoundException e) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
+        }
     }
 
     @PostMapping
-    public ResponseEntity<StageDTO> addStage(@RequestBody StageDTO stageDTO) {
-        StageDTO addedStage = stageService.addStage(stageDTO);
-        return new ResponseEntity<>(addedStage, HttpStatus.CREATED);
+    public ResponseEntity<?> addStage(@RequestBody StageDTO stageDTO) {
+        try {
+            StageDTO addedStage = stageService.addStage(stageDTO);
+            return new ResponseEntity<>(addedStage, HttpStatus.CREATED);
+        } catch (UnifedExceptionForFront e) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
+        }
     }
 
     @DeleteMapping("/{id}")
-    public void removeStageById(@PathVariable Long id) {
-        stageService.removeStage(id);
+    public ResponseEntity<?> removeStageById(@PathVariable Long id) {
+        try {
+            stageService.removeStage(id);
+            return new ResponseEntity<>(HttpStatus.OK);
+        } catch (EntityNotFoundException e) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
+        }
     }
 
     @GetMapping("/exists")

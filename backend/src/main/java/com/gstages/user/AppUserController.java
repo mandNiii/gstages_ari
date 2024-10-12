@@ -3,7 +3,6 @@ package com.gstages.user;
 import com.gstages.login.LoginRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -14,7 +13,6 @@ import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/users")
-@CrossOrigin(origins = "http://localhost:3000")
 public class AppUserController {
 
     private final AppUserService appUserService;
@@ -29,7 +27,7 @@ public class AppUserController {
         if (registeredUser.isPresent()) {
             return ResponseEntity.status(HttpStatus.CREATED).body(registeredUser.get());
         } else {
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Email already in use.");
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Email déjà existant");
         }
     }
 
@@ -39,6 +37,7 @@ public class AppUserController {
         if (loginResponse.isPresent()) {
             return ResponseEntity.ok(loginResponse.get());
         }
-        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Invalid credentials");
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Email ou mot de passe incorrect");
     }
+
 }

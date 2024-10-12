@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import StudentService from './service/StudentService';
-import '../List.css';
+import '../Form.css';
 
 const StudentForm = ({onStudentAdded}) => {
     const [firstName, setFirstName] = useState('');
@@ -25,29 +25,31 @@ const StudentForm = ({onStudentAdded}) => {
     };
 
     return (
-        <form className="student-form" onSubmit={handleSubmit}>
+        <div className="form-container">
             <h2>Ajouter un étudiant</h2>
             {error && <p className="error-message">{error}</p>}
-            <div className="form-group">
-                <label>Prénom :</label>
-                <input
-                    type="text"
-                    value={firstName}
-                    onChange={(e) => setFirstName(e.target.value)}
-                    required
-                />
-            </div>
-            <div className="form-group">
-                <label>Nom :</label>
-                <input
-                    type="text"
-                    value={lastName}
-                    onChange={(e) => setLastName(e.target.value)}
-                    required
-                />
-            </div>
-            <button type="submit" className="button button-submit">Ajouter</button>
-        </form>
+            <form onSubmit={handleSubmit}>
+                <div className="form-group">
+                    <label>Prénom :</label>
+                    <input
+                        type="text"
+                        value={firstName}
+                        onChange={(e) => setFirstName(e.target.value)}
+                        required
+                    />
+                </div>
+                <div className="form-group">
+                    <label>Nom :</label>
+                    <input
+                        type="text"
+                        value={lastName}
+                        onChange={(e) => setLastName(e.target.value)}
+                        required
+                    />
+                </div>
+                <button type="submit" className="button-submit">Ajouter</button>
+            </form>
+        </div>
     );
 };
 
