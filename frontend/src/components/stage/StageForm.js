@@ -4,6 +4,7 @@ import EnterpriseService from "../enterprise/service/EnterpriseService";
 import '../Form.css';
 
 const StageForm = ({onStageAdded}) => {
+    const userRole = localStorage.getItem('role');
     const [name, setName] = useState('');
     const [description, setDescription] = useState('');
     const [enterpriseId, setEnterpriseId] = useState('');
@@ -48,7 +49,13 @@ const StageForm = ({onStageAdded}) => {
 
     return (
         <div className="form-container">
-            <h2>Ajouter un stage</h2>
+            {userRole === 'ROLE_STUDENT' ? (
+                <p className="disabled-message">
+                    La création et la suppression d'un stage ne sont disponibles que pour les comptes directeur et tuteur.
+                </p>
+            ) : (
+                <h2>Ajouter un stage</h2>
+            )}
             {error && <p className="error-message">{error}</p>}
             <form onSubmit={handleSubmit}>
                 <div className="form-group">
@@ -57,6 +64,7 @@ const StageForm = ({onStageAdded}) => {
                         type="text"
                         value={name}
                         onChange={(e) => setName(e.target.value)}
+                        disabled={userRole === 'ROLE_STUDENT'}
                         required
                     />
                 </div>
@@ -66,6 +74,7 @@ const StageForm = ({onStageAdded}) => {
                         type="text"
                         value={description}
                         onChange={(e) => setDescription(e.target.value)}
+                        disabled={userRole === 'ROLE_STUDENT'}
                         required
                     />
                 </div>
@@ -84,7 +93,11 @@ const StageForm = ({onStageAdded}) => {
                         ))}
                     </select>
                 </div>
-                <button type="submit" className="button-submit">Ajouter</button>
+                <button type="submit" className="button-submit"
+                        disabled={userRole === 'ROLE_STUDENT'}
+                        >
+                    Ajouter
+                </button>
             </form>
         </div>
     );

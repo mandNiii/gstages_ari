@@ -1,7 +1,7 @@
 package com.gstages.user;
 
 import com.gstages.login.LoginRequest;
-import com.gstages.mapper.StageMapper;
+import com.gstages.mapper.DtoMapper;
 import com.gstages.utils.TokenUtil;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -32,7 +32,7 @@ public class AppUserServiceImpl implements AppUserService {
         AppUser newAppUser = new AppUser(appUserRegistrationDTO.getFirstName(), appUserRegistrationDTO.getLastName(),
                 appUserRegistrationDTO.getEmail(), hashedPassword, appUserRegistrationDTO.getRole());
         AppUser registredAppUser = appUserRepository.save(newAppUser);
-        return Optional.of(StageMapper.INSTANCE.appUserToAppUserDTO(registredAppUser));
+        return Optional.of(DtoMapper.INSTANCE.appUserToAppUserDTO(registredAppUser));
     }
 
     @Override
@@ -40,7 +40,7 @@ public class AppUserServiceImpl implements AppUserService {
         Optional<AppUser> user = appUserRepository.findByEmail(loginRequest.getEmail());
         if (user.isPresent() && bCryptPasswordEncoder.matches(loginRequest.getPassword(), user.get().getPassword())) {
             String token = TokenUtil.generateToken(user.get().getEmail(), user.get().getRole());
-            AppUserDTO appUserDTO = StageMapper.INSTANCE.appUserToAppUserDTO(user.get());
+            AppUserDTO appUserDTO = DtoMapper.INSTANCE.appUserToAppUserDTO(user.get());
             Map<String, Object> response = new HashMap<>();
             response.put("user", appUserDTO);
             response.put("token", token);

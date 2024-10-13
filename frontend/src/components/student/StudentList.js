@@ -5,7 +5,7 @@ import StudentForm from "./StudentForm";
 
 
 const StudentList = () => {
-
+    const userRole = localStorage.getItem('role');
     const [students, setStudents] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
@@ -59,7 +59,10 @@ const StudentList = () => {
                                 </button>
                                 <button
                                     className="button button-delete"
-                                    onClick={() => handleDelete(student.id)}>
+                                    onClick={() => handleDelete(student.id)}
+                                    disabled={userRole === 'ROLE_STUDENT'}
+                                    title={userRole === 'ROLE_STUDENT' ? "Il faut être tuteur ou directeur pour pouvoir supprimer un étudiant" : ""}
+                                    >
                                     Supprimer
                                 </button>
                             </div>

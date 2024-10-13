@@ -6,6 +6,7 @@ import StageForm from "./StageForm";
 
 const StageList = () => {
 
+    const userRole = localStorage.getItem('role');
     const [stages, setStages] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
@@ -68,7 +69,9 @@ const StageList = () => {
                                 </button>
                                 <button
                                     className="button button-delete"
-                                    onClick={() => handleDelete(stage.id)}>
+                                    onClick={() => handleDelete(stage.id)}
+                                    disabled={userRole === 'ROLE_STUDENT'}
+                                >
                                     Supprimer
                                 </button>
                             </div>

@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from './AuthContext';
 import '../Form.css';
 
-const LoginForm = ({ onLogin }) => {
+const LoginForm = () => {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [error, setError] = useState(null);
@@ -14,8 +14,10 @@ const LoginForm = ({ onLogin }) => {
     const handleSubmit = async (e) => {
         e.preventDefault();
         try {
-            await AuthService.login(email, password);
-            login();
+            const response = await AuthService.login(email, password);
+            if (response && response.token && response.user.role) {
+                login(response.token, response.user.role );
+            }
             navigate('/');
         } catch (error) {
             setError(error.message);

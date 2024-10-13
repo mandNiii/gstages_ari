@@ -1,7 +1,7 @@
 package com.gstages.stage;
 
 import com.gstages.exception.UnifedExceptionForFront;
-import com.gstages.mapper.StageMapper;
+import com.gstages.mapper.DtoMapper;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.stereotype.Service;
 
@@ -22,7 +22,7 @@ public class StageServiceImpl implements StageService {
     public List<StageDTO> getAllStages() {
         List<Stage> stages = stageRepository.findAll();
         return stages.stream()
-                .map(StageMapper.INSTANCE::stageToStageDTO)
+                .map(DtoMapper.INSTANCE::stageToStageDTO)
                 .collect(Collectors.toList());
     }
 
@@ -31,9 +31,9 @@ public class StageServiceImpl implements StageService {
         if (doesStageExist(stageDTO.getName(), stageDTO.getDescription())) {
             throw new UnifedExceptionForFront("Un stage avec le même nom et description existe déjà");
         }
-        Stage stage = StageMapper.INSTANCE.stageDTOToStage(stageDTO);
+        Stage stage = DtoMapper.INSTANCE.stageDTOToStage(stageDTO);
         Stage savedStage = stageRepository.save(stage);
-        return StageMapper.INSTANCE.stageToStageDTO(savedStage);
+        return DtoMapper.INSTANCE.stageToStageDTO(savedStage);
     }
 
     @Override
@@ -42,7 +42,7 @@ public class StageServiceImpl implements StageService {
             throw new EntityNotFoundException(String.format("Le stage {%s} n'existe pas", id));
         }
         Stage stage = stageRepository.getReferenceById(id);
-        return StageMapper.INSTANCE.stageToStageDTO(stage);
+        return DtoMapper.INSTANCE.stageToStageDTO(stage);
     }
 
     @Override
@@ -50,9 +50,9 @@ public class StageServiceImpl implements StageService {
         if (!stageRepository.existsById(stageDTO.getId())) {
             throw new EntityNotFoundException("Le stage que vous essayez de mettre à jour n'existe pas");
         }
-        Stage stage = StageMapper.INSTANCE.stageDTOToStage(stageDTO);
+        Stage stage = DtoMapper.INSTANCE.stageDTOToStage(stageDTO);
         Stage updatedStage = stageRepository.save(stage);
-        return StageMapper.INSTANCE.stageToStageDTO(updatedStage);
+        return DtoMapper.INSTANCE.stageToStageDTO(updatedStage);
     }
 
     @Override

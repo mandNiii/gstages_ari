@@ -16,9 +16,9 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 @Mapper
-public interface StageMapper {
+public interface DtoMapper {
 
-    StageMapper INSTANCE = Mappers.getMapper(StageMapper.class);
+    DtoMapper INSTANCE = Mappers.getMapper(DtoMapper.class);
 
     @Mapping(source = "enterprise.id", target = "enterpriseId")
     StageDTO stageToStageDTO(Stage stage);

@@ -146,3 +146,31 @@
     color: red;
     margin-bottom: 10px;
 }
+
+.button-delete:disabled {
+    background-color: #ccc;
+    color: #666;
+    cursor: not-allowed;
+    border: none;
+}
+
+.form-container input:disabled,
+.form-container select:disabled,
+.form-container textarea:disabled {
+    background-color: #f0f0f0;
+    color: #666;
+    cursor: not-allowed;
+}
+
+.button-submit:disabled {
+    background-color: #ccc;
+    color: #666;
+    cursor: not-allowed;
+}
+
+.disabled-message {
+    color: #999;
+    font-style: italic;
+    margin-bottom: 20px;
+    text-align: center;
+}

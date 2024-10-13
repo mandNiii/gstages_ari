@@ -4,6 +4,8 @@ import StageService from "../stage/service/StageService";
 import EnterpriseForm from "./EnterpriseForm";
 
 const EnterpriseList = () => {
+
+    const userRole = localStorage.getItem('role');
     const [enterprises, setEnterprises] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
@@ -70,7 +72,9 @@ const EnterpriseList = () => {
                                 </button>
                                 <button
                                     className="button button-delete"
-                                    onClick={() => handleDelete(enterprise.id)}>
+                                    onClick={() => handleDelete(enterprise.id)}
+                                    disabled={userRole === 'ROLE_STUDENT'}
+                                    >
                                     Supprimer
                                 </button>
                             </div>

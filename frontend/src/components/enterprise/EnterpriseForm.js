@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
+import React, {useState} from 'react';
 import EnterpriseService from "./service/EnterpriseService";
 import '../Form.css';
 
 const EnterpriseForm = ({ onEnterpriseAdded }) => {
+    const userRole = localStorage.getItem('role');
     const [name, setName] = useState('');
     const [address, setAddress] = useState('');
     const [error, setError] = useState(null);
@@ -27,7 +28,13 @@ const EnterpriseForm = ({ onEnterpriseAdded }) => {
 
     return (
         <div className="form-container">
-            <h2>Ajouter une entreprise</h2>
+            {userRole === 'ROLE_STUDENT' ? (
+                <p className="disabled-message">
+                    La création et la suppression d'une entreprise ne sont disponibles que pour les comptes directeur et tuteur.
+                </p>
+            ) : (
+                <h2>Ajouter une entreprise</h2>
+            )}
             {error && <p className="error-message">{error}</p>}
             <form onSubmit={handleSubmit}>
                 <div className="form-group">
@@ -36,6 +43,7 @@ const EnterpriseForm = ({ onEnterpriseAdded }) => {
                         type="text"
                         value={name}
                         onChange={(e) => setName(e.target.value)}
+                        disabled={userRole === 'ROLE_STUDENT'}
                         required
                     />
                 </div>
@@ -45,10 +53,15 @@ const EnterpriseForm = ({ onEnterpriseAdded }) => {
                         type="text"
                         value={address}
                         onChange={(e) => setAddress(e.target.value)}
+                        disabled={userRole === 'ROLE_STUDENT'}
                         required
                     />
                 </div>
-                <button type="submit" className="button-submit">Ajouter</button>
+                <button type="submit" className="button-submit"
+                        disabled={userRole === 'ROLE_STUDENT'}
+                >
+                    Ajouter
+                </button>
             </form>
         </div>
     );

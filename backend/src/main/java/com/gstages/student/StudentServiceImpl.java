@@ -1,7 +1,7 @@
 package com.gstages.student;
 
 import com.gstages.exception.UnifedExceptionForFront;
-import com.gstages.mapper.StageMapper;
+import com.gstages.mapper.DtoMapper;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.stereotype.Service;
 
@@ -21,7 +21,7 @@ public class StudentServiceImpl implements StudentService {
     public List<StudentDTO> getAllStudents() {
         List<Student> students = studentRepository.findAll();
         return students.stream()
-                .map(StageMapper.INSTANCE::studentToStudentDTO)
+                .map(DtoMapper.INSTANCE::studentToStudentDTO)
                 .collect(Collectors.toList());
     }
 
@@ -29,9 +29,9 @@ public class StudentServiceImpl implements StudentService {
     @Override
     public StudentDTO addStudent(StudentDTO studentDTO) {
         try {
-            Student student = StageMapper.INSTANCE.studentDTOToStudent(studentDTO);
+            Student student = DtoMapper.INSTANCE.studentDTOToStudent(studentDTO);
             Student savedStudent = studentRepository.save(student);
-            return StageMapper.INSTANCE.studentToStudentDTO(savedStudent);
+            return DtoMapper.INSTANCE.studentToStudentDTO(savedStudent);
         } catch (Exception e) {
             throw new UnifedExceptionForFront("Une erreur s'est produite lors de l'ajout de l'étudiant");
         }
@@ -43,7 +43,7 @@ public class StudentServiceImpl implements StudentService {
             throw new EntityNotFoundException(String.format("L'étudiant {%s} n'existe pas", id));
         }
         Student student = studentRepository.getReferenceById(id);
-        return StageMapper.INSTANCE.studentToStudentDTO(student);
+        return DtoMapper.INSTANCE.studentToStudentDTO(student);
     }
 
     @Override
@@ -51,9 +51,9 @@ public class StudentServiceImpl implements StudentService {
         if (!studentRepository.existsById(studentDto.getId())) {
             throw new EntityNotFoundException("L'étudiant que vous essayez de modifier n'existe pas");
         }
-        Student student = StageMapper.INSTANCE.studentDTOToStudent(studentDto);
+        Student student = DtoMapper.INSTANCE.studentDTOToStudent(studentDto);
         Student updatedStudent = studentRepository.save(student);
-        return StageMapper.INSTANCE.studentToStudentDTO(updatedStudent);
+        return DtoMapper.INSTANCE.studentToStudentDTO(updatedStudent);
     }
 
     @Override
