@@ -30,6 +30,15 @@ const addStage = async (stage) => {
     }
 };
 
+const updateStage = async (id, stage) => {
+    try {
+        const response = await axios.put(`${ALL_STAGES_URL}/${id}`, stage);
+        return response.data;
+    } catch (error) {
+        handleError(error, "add a stage");
+    }
+};
+
 const deleteStage = async (id) => {
     try {
         await axios.delete(`${ALL_STAGES_URL}/${id}`);
@@ -42,6 +51,7 @@ const deleteStage = async (id) => {
 export default {
     getAllStages,
     addStage,
+    updateStage,
     getStageNameById,
     deleteStage,
     handleError

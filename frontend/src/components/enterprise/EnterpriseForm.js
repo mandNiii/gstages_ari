@@ -1,39 +1,64 @@
-import React, {useState} from 'react';
+import React, {useState, useEffect} from 'react';
 import EnterpriseService from "./service/EnterpriseService";
 import '../Form.css';
 
-const EnterpriseForm = ({ onEnterpriseAdded }) => {
+const EnterpriseForm = ({ onEnterpriseAdded, enterpriseToEdit, onEnterpriseUpdated }) => {
     const userRole = localStorage.getItem('role');
     const [name, setName] = useState('');
     const [address, setAddress] = useState('');
     const [error, setError] = useState(null);
+    const [isEditing, setIsEditing] = useState(false);
+
+    useEffect(() => {
+        if (enterpriseToEdit) {
+            setName(enterpriseToEdit.name);
+            setAddress(enterpriseToEdit.address);
+            setIsEditing(true);
+        } else {
+            setName('');
+            setAddress('');
+            setIsEditing(false);
+        }
+    }, [enterpriseToEdit]);
 
     const handleSubmit = (e) => {
         e.preventDefault();
 
-        const newEnterprise = { name, address };
+        const enterpriseData = { name, address };
 
-
-        EnterpriseService.addEnterprise(newEnterprise)
-            .then(addedEnterprise => {
-                onEnterpriseAdded(addedEnterprise);
-                setName('');
-                setAddress('');
-                setError(null);
-            })
-            .catch(err => {
-                setError(err.message);
-            });
+        if (isEditing) {
+            EnterpriseService.updateEnterprise(enterpriseToEdit.id, enterpriseData)
+                .then(updatedEnterprise => {
+                    onEnterpriseUpdated(updatedEnterprise);
+                    setName('');
+                    setAddress('');
+                    setError(null);
+                })
+                .catch(err => {
+                    setError(err.message);
+                });
+        } else {
+            EnterpriseService.addEnterprise(enterpriseData)
+                .then(addedEnterprise => {
+                    onEnterpriseAdded(addedEnterprise);
+                    setName('');
+                    setAddress('');
+                    setError(null);
+                })
+                .catch(err => {
+                    setError(err.message);
+                });
+        }
     };
 
     return (
         <div className="form-container">
             {userRole === 'ROLE_STUDENT' ? (
                 <p className="disabled-message">
-                    La création et la suppression d'une entreprise ne sont disponibles que pour les comptes directeur et tuteur.
+                    La création et la suppression d'une entreprise ne sont disponibles que pour les comptes directeur.
                 </p>
             ) : (
-                <h2>Ajouter une entreprise</h2>
+                <h2>{isEditing ? "Modifier l'entreprise" : "Ajouter une entreprise"}</h2>
             )}
             {error && <p className="error-message">{error}</p>}
             <form onSubmit={handleSubmit}>
@@ -60,7 +85,7 @@ const EnterpriseForm = ({ onEnterpriseAdded }) => {
                 <button type="submit" className="button-submit"
                         disabled={userRole === 'ROLE_STUDENT'}
                 >
-                    Ajouter
+                    {isEditing ? "Modifier" : "Ajouter"}
                 </button>
             </form>
         </div>

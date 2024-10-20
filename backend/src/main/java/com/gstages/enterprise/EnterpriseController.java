@@ -1,6 +1,7 @@
 package com.gstages.enterprise;
 
 import com.gstages.exception.UnifedExceptionForFront;
+import com.gstages.mapper.DtoMapper;
 import com.gstages.stage.StageService;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.http.HttpStatus;
@@ -69,10 +70,10 @@ public class EnterpriseController {
         }
     }
 
-    @PutMapping
-    public ResponseEntity<?> updateEnterprise(@RequestBody EnterpriseDTO enterpriseDTO) {
+    @PutMapping("/{id}")
+    public ResponseEntity<?> updateEnterprise(@PathVariable Long id, @RequestBody EnterpriseDTO enterpriseDTO) {
         try {
-            EnterpriseDTO updatedEnterprise = enterpriseService.updateEnterprise(enterpriseDTO);
+            EnterpriseDTO updatedEnterprise = enterpriseService.updateEnterprise(id, enterpriseDTO);
             return new ResponseEntity<>(updatedEnterprise, HttpStatus.OK);
         } catch (EntityNotFoundException e) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());

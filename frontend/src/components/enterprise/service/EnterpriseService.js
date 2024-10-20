@@ -39,6 +39,15 @@ const addEnterprise = async (enterprise) => {
     }
 }
 
+const updateEnterprise = async (id, enterprise) => {
+    try {
+        const response = await axios.put(`${ALL_ENTERPRISES_URL}/${id}`, enterprise);
+        return response.data;
+    } catch (error) {
+        handleError(error, "updating an enterprise");
+    }
+}
+
 const deleteEnterprise = async (id) => {
     try {
         await axios.delete(`${ALL_ENTERPRISES_URL}/${id}`);
@@ -50,6 +59,7 @@ const deleteEnterprise = async (id) => {
 export default {
     getAllEnterprises,
     addEnterprise,
+    updateEnterprise,
     deleteEnterprise,
     getEnterpriseById,
     getEnterpriseNameById

@@ -6,7 +6,6 @@ package com.gstages.user;
 public class AppUserDTO {
 
     private Long id;
-
     private String firstName;
     private String lastName;
     private String role;

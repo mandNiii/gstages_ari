@@ -2,6 +2,8 @@ package com.gstages.enterprise;
 
 import com.gstages.exception.UnifedExceptionForFront;
 import com.gstages.mapper.DtoMapper;
+import com.gstages.stage.Stage;
+import com.gstages.stage.StageRepository;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.stereotype.Service;
 
@@ -13,8 +15,11 @@ public class EnterpriseServiceImpl implements EnterpriseService {
 
     private final EnterpriseRepository enterpriseRepository;
 
-    public EnterpriseServiceImpl(EnterpriseRepository enterpriseRepository) {
+    private final StageRepository stageRepository;
+
+    public EnterpriseServiceImpl(EnterpriseRepository enterpriseRepository, StageRepository stageRepository) {
         this.enterpriseRepository = enterpriseRepository;
+        this.stageRepository = stageRepository;
     }
 
     @Override
@@ -45,13 +50,25 @@ public class EnterpriseServiceImpl implements EnterpriseService {
     }
 
     @Override
-    public EnterpriseDTO updateEnterprise(EnterpriseDTO enterpriseDTO) {
-        if (!enterpriseRepository.existsById(enterpriseDTO.getId())) {
+    public EnterpriseDTO updateEnterprise(Long id, EnterpriseDTO enterpriseDTO) {
+        if (!enterpriseRepository.existsById(id)) {
             throw new EntityNotFoundException(String.format("L'entreprise {%s} n'existe pas", enterpriseDTO.getId()));
         }
-        Enterprise enterprise = DtoMapper.INSTANCE.enterpriseDTOToEnterprise(enterpriseDTO);
-        Enterprise updatedEnterprise = enterpriseRepository.save(enterprise);
-        return DtoMapper.INSTANCE.enterpriseToEnterpriseDTO(updatedEnterprise);
+        EnterpriseDTO newEnterprise = DtoMapper.INSTANCE.enterpriseToEnterpriseDTO(enterpriseRepository.getReferenceById(id));
+        newEnterprise.setAddress(enterpriseDTO.getAddress());
+        newEnterprise.setName(enterpriseDTO.getName());
+        newEnterprise.getStages().forEach(stageId -> {
+                Stage stage = stageRepository.getReferenceById(stageId);
+                stage.setEnterprise(DtoMapper.INSTANCE.enterpriseDTOToEnterprise(newEnterprise));
+                stageRepository.save(stage);
+            });
+        enterpriseRepository.save(DtoMapper.INSTANCE.enterpriseDTOToEnterprise(newEnterprise));
+        return newEnterprise;
+    }
+
+    @Override
+    public void saveEnterprise(Enterprise enterprise) {
+        enterpriseRepository.save(enterprise);
     }
 
     @Override
@@ -59,6 +76,8 @@ public class EnterpriseServiceImpl implements EnterpriseService {
         if (!enterpriseRepository.existsById(id)) {
             throw new EntityNotFoundException(String.format("L'entreprise {%s} n'existe pas", id));
         }
+        Enterprise enterprise = enterpriseRepository.getReferenceById(id);
+        stageRepository.deleteAll(enterprise.getStages());
         enterpriseRepository.deleteById(id);
     }
 

@@ -1,5 +1,6 @@
 package com.gstages.student;
 
+import com.gstages.mapper.DtoMapper;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -33,10 +34,10 @@ public class StudentController {
         }
     }
 
-    @PutMapping
-    public ResponseEntity<?> updateStudent(@RequestBody StudentDTO studentDto) {
+    @PutMapping("/{id}")
+    public ResponseEntity<?> updateStudent(@PathVariable Long id, @RequestBody StudentDTO studentDto) {
         try {
-            StudentDTO updatedStudent = studentService.updateStudent(studentDto);
+            StudentDTO updatedStudent = studentService.updateStudent(id, studentDto);
             return new ResponseEntity<>(updatedStudent, HttpStatus.OK);
         } catch (EntityNotFoundException e) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());

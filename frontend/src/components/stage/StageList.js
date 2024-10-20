@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import StageService from "./service/StageService";
 import EnterpriseService from "../enterprise/service/EnterpriseService";
-import '../Form.css'
+import '../Form.css';
 import StageForm from "./StageForm";
 
 const StageList = () => {
@@ -11,6 +11,7 @@ const StageList = () => {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
     const [selectedStageId, setSelectedStageId] = useState(null);
+    const [stageToEdit, setStageToEdit] = useState(null);
 
     useEffect(() => {
         StageService.getAllStages()
@@ -37,7 +38,7 @@ const StageList = () => {
     const handleDelete = (id) => {
         StageService.deleteStage(id)
             .then(() => {
-                setStages(stages.filter(student => student.id !== id));
+                setStages(stages.filter(stage => stage.id !== id));
             })
             .catch(() => {
                 setError(`Error while trying to delete the stage ${id}`);
@@ -48,7 +49,25 @@ const StageList = () => {
         EnterpriseService.getEnterpriseNameById(newStage.enterpriseId)
             .then((enterpriseName) => {
                 setStages([...stages, { ...newStage, enterpriseName }]);
+            });
+    };
+
+    const handleStageUpdated = (updatedStage) => {
+        EnterpriseService.getEnterpriseNameById(updatedStage.enterpriseId)
+            .then((enterpriseName) => {
+                const updatedStageWithEnterpriseName = { ...updatedStage, enterpriseName };
+                setStages(stages.map(stage =>
+                    stage.id === updatedStage.id ? updatedStageWithEnterpriseName : stage
+                ));
+                setStageToEdit(null);
             })
+            .catch((err) => {
+                console.error("Erreur lors de la mise à jour de l'entreprise :", err);
+            });
+    };
+
+    const handleEdit = (stage) => {
+        setStageToEdit(stage);
     };
 
     if (loading) return <p>Chargement en cours...</p>;
@@ -57,6 +76,7 @@ const StageList = () => {
     return (
         <div className="container">
             <div className="list-container">
+                <StageForm onStageAdded={handleStageAdded} stageToEdit={stageToEdit} onStageUpdated={handleStageUpdated} />
                 {stages.map(stage => (
                     <div key={stage.id} className="list-item">
                         <div className="item-header">
@@ -65,13 +85,18 @@ const StageList = () => {
                                 <button
                                     className="button button-show"
                                     onClick={() => handleShowId(stage.id)}>
-                                    {selectedStageId === stage.id ? "Masquer" : "Afficher"}
+                                    {selectedStageId === stage.id ? "Masquer" : "Détails"}
+                                </button>
+                                <button
+                                    className="button button-edit"
+                                    onClick={() => handleEdit(stage)}
+                                    disabled={userRole === 'ROLE_STUDENT'}>
+                                    Modifier
                                 </button>
                                 <button
                                     className="button button-delete"
                                     onClick={() => handleDelete(stage.id)}
-                                    disabled={userRole === 'ROLE_STUDENT'}
-                                >
+                                    disabled={userRole === 'ROLE_STUDENT'}>
                                     Supprimer
                                 </button>
                             </div>
@@ -85,7 +110,6 @@ const StageList = () => {
                         )}
                     </div>
                 ))}
-                <StageForm onStageAdded={handleStageAdded} />
             </div>
         </div>
     );

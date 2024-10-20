@@ -47,13 +47,20 @@ public class StudentServiceImpl implements StudentService {
     }
 
     @Override
-    public StudentDTO updateStudent(StudentDTO studentDto) {
-        if (!studentRepository.existsById(studentDto.getId())) {
+    public StudentDTO updateStudent(Long id, StudentDTO studentDto) {
+        if (!studentRepository.existsById(id)) {
             throw new EntityNotFoundException("L'étudiant que vous essayez de modifier n'existe pas");
         }
-        Student student = DtoMapper.INSTANCE.studentDTOToStudent(studentDto);
-        Student updatedStudent = studentRepository.save(student);
+        Student updatedStudent = studentRepository.getReferenceById(id);
+        updatedStudent.setFirstName(studentDto.getFirstName());
+        updatedStudent.setLastName(studentDto.getLastName());
+        studentRepository.save(updatedStudent);
         return DtoMapper.INSTANCE.studentToStudentDTO(updatedStudent);
+    }
+
+    @Override
+    public void saveStudent(Student student) {
+        studentRepository.save(student);
     }
 
     @Override

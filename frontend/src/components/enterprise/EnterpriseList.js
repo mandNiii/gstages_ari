@@ -10,6 +10,7 @@ const EnterpriseList = () => {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
     const [selectedEnterpriseId, setSelectedEnterpriseId] = useState(null);
+    const [enterpriseToEdit, setEnterpriseToEdit] = useState(null);
 
     useEffect(() => {
         EnterpriseService.getAllEnterprises()
@@ -54,12 +55,28 @@ const EnterpriseList = () => {
         setEnterprises([...enterprises, newEnterprise]);
     };
 
+    const handleEnterpriseUpdated = (updatedEnterprise) => {
+        setEnterprises(enterprises.map(enterprise =>
+            enterprise.id === updatedEnterprise.id ? updatedEnterprise : enterprise
+        ));
+        setEnterpriseToEdit(null);
+    };
+
+    const handleEdit = (enterprise) => {
+        setEnterpriseToEdit(enterprise);
+    };
+
     if (loading) return <p>Chargement en cours...</p>;
     if (error) return <p>{error}</p>;
 
     return (
         <div className="container">
             <div className="list-container">
+                <EnterpriseForm
+                    onEnterpriseAdded={handleEnterpriseAdded}
+                    enterpriseToEdit={enterpriseToEdit}
+                    onEnterpriseUpdated={handleEnterpriseUpdated}
+                />
                 {enterprises.map(enterprise => (
                     <div key={enterprise.id} className="list-item">
                         <div className="item-header">
@@ -68,13 +85,20 @@ const EnterpriseList = () => {
                                 <button
                                     className="button button-show"
                                     onClick={() => handleShowId(enterprise.id)}>
-                                    {selectedEnterpriseId === enterprise.id ? "Masquer" : "Afficher"}
+                                    {selectedEnterpriseId === enterprise.id ? "Masquer" : "Détails"}
+                                </button>
+                                <button
+                                    className="button button-edit"
+                                    onClick={() => handleEdit(enterprise)}
+                                    disabled={userRole === 'ROLE_STUDENT'}
+                                >
+                                    Modifier
                                 </button>
                                 <button
                                     className="button button-delete"
                                     onClick={() => handleDelete(enterprise.id)}
                                     disabled={userRole === 'ROLE_STUDENT'}
-                                    >
+                                >
                                     Supprimer
                                 </button>
                             </div>
@@ -99,7 +123,6 @@ const EnterpriseList = () => {
                         )}
                     </div>
                 ))}
-                <EnterpriseForm onEnterpriseAdded={handleEnterpriseAdded} />
             </div>
         </div>
     );

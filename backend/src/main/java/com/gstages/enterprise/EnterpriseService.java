@@ -10,7 +10,9 @@ public interface EnterpriseService {
 
     EnterpriseDTO getEnterpriseById(Long id);
 
-    EnterpriseDTO updateEnterprise(EnterpriseDTO enterpriseDTO);
+    EnterpriseDTO updateEnterprise(Long id, EnterpriseDTO enterpriseDTO);
+
+    void saveEnterprise(Enterprise enterprise);
 
     void removeEnterprise(Long id);
 

@@ -44,10 +44,10 @@ public class StageController {
         }
     }
 
-    @PutMapping
-    public ResponseEntity<?> updateStage(@RequestBody StageDTO stageDTO) {
+    @PutMapping("/{id}")
+    public ResponseEntity<?> updateStage(@PathVariable Long id, @RequestBody StageDTO stageDTO) {
         try {
-            StageDTO updatedEntity = stageService.updateStage(stageDTO);
+            StageDTO updatedEntity = stageService.updateStage(id, stageDTO);
             return new ResponseEntity<>(updatedEntity, HttpStatus.OK);
         } catch (EntityNotFoundException e) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());

@@ -1,5 +1,7 @@
 package com.gstages.stage;
 
+import com.gstages.enterprise.Enterprise;
+import com.gstages.enterprise.EnterpriseRepository;
 import com.gstages.exception.UnifedExceptionForFront;
 import com.gstages.mapper.DtoMapper;
 import jakarta.persistence.EntityNotFoundException;
@@ -14,8 +16,11 @@ public class StageServiceImpl implements StageService {
 
     private final StageRepository stageRepository;
 
-    public StageServiceImpl(StageRepository stageRepository) {
+    private final EnterpriseRepository enterpriseRepository;
+
+    public StageServiceImpl(StageRepository stageRepository, EnterpriseRepository enterpriseRepository) {
         this.stageRepository = stageRepository;
+        this.enterpriseRepository = enterpriseRepository;
     }
 
     @Override
@@ -46,13 +51,18 @@ public class StageServiceImpl implements StageService {
     }
 
     @Override
-    public StageDTO updateStage(StageDTO stageDTO) {
-        if (!stageRepository.existsById(stageDTO.getId())) {
+    public StageDTO updateStage(Long id, StageDTO stageDTO) {
+        if (!stageRepository.existsById(id)) {
             throw new EntityNotFoundException("Le stage que vous essayez de mettre à jour n'existe pas");
         }
-        Stage stage = DtoMapper.INSTANCE.stageDTOToStage(stageDTO);
-        Stage updatedStage = stageRepository.save(stage);
-        return DtoMapper.INSTANCE.stageToStageDTO(updatedStage);
+        Stage newStage = stageRepository.getReferenceById(id);
+        newStage.setName(stageDTO.getName());
+        newStage.setDescription(stageDTO.getDescription());
+        Enterprise newEnterprise = enterpriseRepository.getReferenceById(stageDTO.getEnterpriseId());
+        newEnterprise.addStage(newStage);
+        newStage.setEnterprise(enterpriseRepository.getReferenceById(stageDTO.getEnterpriseId()));
+        enterpriseRepository.save(newEnterprise);
+        return DtoMapper.INSTANCE.stageToStageDTO(newStage);
     }
 
     @Override

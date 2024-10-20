@@ -22,7 +22,7 @@ public class Enterprise {
 
     private String address;
 
-    @OneToMany(mappedBy = "enterprise", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "enterprise", cascade = CascadeType.ALL)
     @JsonManagedReference
     private List<Stage> stages;
 

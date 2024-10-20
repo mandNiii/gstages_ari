@@ -10,7 +10,7 @@ public interface StageService {
 
     StageDTO getStageById(Long id);
 
-    StageDTO updateStage(StageDTO stageDTO);
+    StageDTO updateStage(Long id, StageDTO stageDTO);
 
     void removeStage(Long id);
 

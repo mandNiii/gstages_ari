@@ -10,7 +10,9 @@ public interface StudentService {
 
     StudentDTO getStudentById(Long id);
 
-    StudentDTO updateStudent(StudentDTO studentDto);
+    StudentDTO updateStudent(Long id, StudentDTO studentDto);
+
+    void saveStudent(Student student);
 
     void removeStudent(Long id);
 

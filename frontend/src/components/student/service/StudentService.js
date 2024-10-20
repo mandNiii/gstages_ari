@@ -13,6 +13,15 @@ const getAllStudents = async () => {
     }
 }
 
+const updateStudent = async (id, student) => {
+    try {
+        const response = await axios.put(`${ALL_STUDENTS_URL}/${id}`, student);
+        return response.data;
+    } catch (error) {
+        handleError(error, "updating a student");
+    }
+}
+
 const addStudent = async (student) => {
     try {
         const response = await axios.post(ALL_STUDENTS_URL, student);
@@ -33,5 +42,6 @@ const deleteStudent = async (id) => {
 export default {
     getAllStudents,
     addStudent,
+    updateStudent,
     deleteStudent
 };
