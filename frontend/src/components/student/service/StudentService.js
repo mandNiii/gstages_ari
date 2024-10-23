@@ -1,4 +1,4 @@
-import axios from "axios";
+import axios from "../../auth/AxiosConfig";
 import { handleError } from "../../utils/ApiUtils";
 
 const ALL_STUDENTS_URL = 'http://localhost:8080/api/students';

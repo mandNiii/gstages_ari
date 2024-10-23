@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { handleError } from "../../utils/ApiUtils";
 
-const API_URL = 'http://localhost:8080/api/users';
+const API_URL = 'http://localhost:8080/api/auth';
 
 const register = async (userData) => {
     try {
