@@ -1,5 +1,6 @@
 import React, {useState, useEffect} from 'react';
 import EnterpriseService from "./service/EnterpriseService";
+import ActionTitle from "../auth/ActionTitle";
 import '../Form.css';
 
 const EnterpriseForm = ({ onEnterpriseAdded, enterpriseToEdit, onEnterpriseUpdated }) => {
@@ -53,13 +54,7 @@ const EnterpriseForm = ({ onEnterpriseAdded, enterpriseToEdit, onEnterpriseUpdat
 
     return (
         <div className="form-container">
-            {userRole === 'ROLE_STUDENT' ? (
-                <p className="disabled-message">
-                    La création et la suppression d'une entreprise ne sont disponibles que pour les comptes directeur.
-                </p>
-            ) : (
-                <h2>{isEditing ? "Modifier l'entreprise" : "Ajouter une entreprise"}</h2>
-            )}
+            <ActionTitle userRole={userRole} isEditing={isEditing} entity={'entreprise'} />
             {error && <p className="error-message">{error}</p>}
             <form onSubmit={handleSubmit}>
                 <div className="form-group">

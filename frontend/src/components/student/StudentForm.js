@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import StudentService from './service/StudentService';
 import '../Form.css';
+import ActionTitle from "../auth/ActionTitle";
 
 const StudentForm = ({ onStudentAdded, studentToEdit, onStudentUpdated }) => {
     const userRole = localStorage.getItem('role');
@@ -53,13 +54,7 @@ const StudentForm = ({ onStudentAdded, studentToEdit, onStudentUpdated }) => {
 
     return (
         <div className="form-container">
-            {userRole === 'ROLE_STUDENT' ? (
-                <p className="disabled-message">
-                    La création et la suppression d'un étudiant ne sont disponibles que pour les comptes directeur.
-                </p>
-            ) : (
-                <h2>{isEditing ? "Modifier l'étudiant" : "Ajouter un étudiant"}</h2>
-            )}
+            <ActionTitle userRole={userRole} isEditing={isEditing} entity={'étudiant'} />
             {error && <p className="error-message">{error}</p>}
             <form onSubmit={handleSubmit}>
                 <div className="form-group">

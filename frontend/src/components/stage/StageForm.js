@@ -2,6 +2,7 @@ import React, {useEffect, useState} from 'react';
 import StageService from "./service/StageService";
 import EnterpriseService from "../enterprise/service/EnterpriseService";
 import '../Form.css';
+import ActionTitle from "../auth/ActionTitle";
 
 const StageForm = ({onStageAdded, stageToEdit, onStageUpdated}) => {
     const userRole = localStorage.getItem('role');
@@ -81,18 +82,8 @@ const StageForm = ({onStageAdded, stageToEdit, onStageUpdated}) => {
 
     return (
         <div className="form-container">
-            {userRole === 'ROLE_STUDENT' ? (
-                <p className="disabled-message">
-                    La création et la suppression d'un stage ne sont disponibles que pour les comptes directeur.
-                </p>
-            ) : isFormDisabled ? (
-                <p className="disabled-message">
-                    Il faut d'abord rajouter une entreprise avant de pouvoir rajouter un stage.
-                </p>
-            ) : (
-                <h2>{isEditing ? "Modifier un stage" : "Ajouter un stage"}</h2>
-            )}
-
+            <ActionTitle userRole={userRole} isEditing={isEditing} entity={'stage'}
+                isFormDisabled={isFormDisabled} />
             {error && <p className="error-message">{error}</p>}
             <form onSubmit={handleSubmit}>
                 <div className="form-group">

@@ -78,7 +78,8 @@ const RegisterForm = ({ onRegister }) => {
                         >
                             <option value="">Select a role</option>
                             <option value="ROLE_STUDENT">Student</option>
-                            <option value="ROLE_DIRECTOR">Director</option>
+                            <option value="ROLE_DIRECTOR">Supervisor</option>
+                            <option value="ROLE_ENTERPRISE">Enterprise</option>
                         </select>
                     </div>
                     <div className="button-group">
