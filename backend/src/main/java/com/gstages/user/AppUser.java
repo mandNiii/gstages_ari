@@ -1,6 +1,8 @@
 package com.gstages.user;
 
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -10,7 +12,7 @@ public class AppUser {
 
     public AppUser() {}
 
-    public AppUser(String firstName, String lastName, String email, String password, String role) {
+    public AppUser(String firstName, String lastName, String email, String password, Role role) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.password = password;
@@ -25,7 +27,8 @@ public class AppUser {
     private String firstName;
     private String lastName;
     private String password;
-    private String role;
+    @Enumerated(EnumType.STRING)
+    private Role role;
     private String email;
 
     public Long getId() {
@@ -60,11 +63,11 @@ public class AppUser {
         this.password = password;
     }
 
-    public String getRole() {
+    public Role getRole() {
         return role;
     }
 
-    public void setRole(String role) {
+    public void setRole(Role role) {
         this.role = role;
     }
 

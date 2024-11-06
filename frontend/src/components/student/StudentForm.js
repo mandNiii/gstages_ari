@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import StudentService from './service/StudentService';
 import '../Form.css';
-import ActionTitle from "../auth/ActionTitle";
 
 const StudentForm = ({ onStudentAdded, studentToEdit, onStudentUpdated }) => {
     const userRole = localStorage.getItem('role');
@@ -53,36 +52,35 @@ const StudentForm = ({ onStudentAdded, studentToEdit, onStudentUpdated }) => {
     };
 
     return (
-        <div className="form-container">
-            <ActionTitle userRole={userRole} isEditing={isEditing} entity={'étudiant'} />
-            {error && <p className="error-message">{error}</p>}
-            <form onSubmit={handleSubmit}>
-                <div className="form-group">
-                    <label>Prénom :</label>
-                    <input
-                        type="text"
-                        value={firstName}
-                        onChange={(e) => setFirstName(e.target.value)}
-                        disabled={userRole === 'ROLE_STUDENT'}
-                        required
-                    />
-                </div>
-                <div className="form-group">
-                    <label>Nom :</label>
-                    <input
-                        type="text"
-                        value={lastName}
-                        onChange={(e) => setLastName(e.target.value)}
-                        disabled={userRole === 'ROLE_STUDENT'}
-                        required
-                    />
-                </div>
-                <button type="submit" className="button-submit"
-                        disabled={userRole === 'ROLE_STUDENT'}>
-                    {isEditing ? "Modifier" : "Ajouter"}
-                </button>
-            </form>
-        </div>
+            <div className="form-container">
+                {error && <p className="error-message">{error}</p>}
+                <form onSubmit={handleSubmit}>
+                    <div className="form-group">
+                        <label>Prénom :</label>
+                        <input
+                            type="text"
+                            value={firstName}
+                            onChange={(e) => setFirstName(e.target.value)}
+                            disabled={userRole === 'ROLE_STUDENT'}
+                            required
+                        />
+                    </div>
+                    <div className="form-group">
+                        <label>Nom :</label>
+                        <input
+                            type="text"
+                            value={lastName}
+                            onChange={(e) => setLastName(e.target.value)}
+                            disabled={userRole === 'ROLE_STUDENT'}
+                            required
+                        />
+                    </div>
+                    <button type="submit" className="button-submit"
+                            disabled={userRole === 'ROLE_STUDENT'}>
+                        {isEditing ? "Modifier" : "Ajouter"}
+                    </button>
+                </form>
+            </div>
     );
 };
 

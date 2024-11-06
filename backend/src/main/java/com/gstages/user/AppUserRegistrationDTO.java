@@ -9,10 +9,10 @@ public class AppUserRegistrationDTO {
     private String firstName;
     private String lastName;
     private String password;
-    private String role;
+    private Role role;
     private String email;
 
-    public AppUserRegistrationDTO(String firstName, String lastName, String email, String password, String role) {
+    public AppUserRegistrationDTO(String firstName, String lastName, String email, String password, Role role) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.email = email;
@@ -52,13 +52,12 @@ public class AppUserRegistrationDTO {
         this.password = password;
     }
 
-    public String getRole() {
+    public Role getRole() {
         return role;
     }
 
-    public void setRole(String role) {
+    public void setRole(Role role) {
         this.role = role;
     }
-
 
 }

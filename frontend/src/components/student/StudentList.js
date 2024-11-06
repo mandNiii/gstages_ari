@@ -10,18 +10,24 @@ const StudentList = () => {
     const [error, setError] = useState(null);
     const [selectedStudentId, setSelectedStudentId] = useState(null);
     const [studentToEdit, setStudentToEdit] = useState(null);
+    const [isAuthorized, setIsAuthorized] = useState(false);
 
     useEffect(() => {
-        StudentService.getAllStudents()
-            .then(data => {
-                setStudents(data);
-                setLoading(false);
-            })
-            .catch(() => {
-                setError("Unable to get the students list");
-                setLoading(false);
-            });
-    }, []);
+        if (userRole === 'ROLE_SUPERVISOR') {
+            setIsAuthorized(true);
+            StudentService.getAllStudents()
+                .then(data => {
+                    setStudents(data);
+                    setLoading(false);
+                })
+                .catch(() => {
+                    setError("Unable to get the students list");
+                    setLoading(false);
+                });
+        } else {
+            setIsAuthorized(false);
+        }
+    }, [userRole]);
 
     const handleShowId = (id) => {
         setSelectedStudentId(selectedStudentId === id ? null : id);
@@ -52,7 +58,12 @@ const StudentList = () => {
         setStudentToEdit(student);
     };
 
+    if (!isAuthorized) {
+        return <p>Cette page est uniquement disponible pour les superviseurs.</p>;
+    }
+
     if (loading) return <p>Chargement en cours...</p>;
+
     if (error) return <p>{error}</p>;
 
     return (

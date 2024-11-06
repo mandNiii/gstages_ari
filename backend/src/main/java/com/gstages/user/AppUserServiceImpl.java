@@ -39,7 +39,7 @@ public class AppUserServiceImpl implements AppUserService {
     public Optional<Map<String, Object>> login(LoginRequest loginRequest) {
         Optional<AppUser> user = appUserRepository.findByEmail(loginRequest.getEmail());
         if (user.isPresent() && bCryptPasswordEncoder.matches(loginRequest.getPassword(), user.get().getPassword())) {
-            String token = TokenUtil.generateToken(user.get().getEmail(), user.get().getRole());
+            String token = TokenUtil.generateToken(user.get().getEmail(), user.get().getRole().toString());
             AppUserDTO appUserDTO = DtoMapper.INSTANCE.appUserToAppUserDTO(user.get());
             Map<String, Object> response = new HashMap<>();
             response.put("user", appUserDTO);

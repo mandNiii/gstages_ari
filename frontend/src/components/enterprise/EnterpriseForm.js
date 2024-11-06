@@ -1,6 +1,5 @@
-import React, {useState, useEffect} from 'react';
+import React, { useState, useEffect } from 'react';
 import EnterpriseService from "./service/EnterpriseService";
-import ActionTitle from "../auth/ActionTitle";
 import '../Form.css';
 
 const EnterpriseForm = ({ onEnterpriseAdded, enterpriseToEdit, onEnterpriseUpdated }) => {
@@ -16,9 +15,7 @@ const EnterpriseForm = ({ onEnterpriseAdded, enterpriseToEdit, onEnterpriseUpdat
             setAddress(enterpriseToEdit.address);
             setIsEditing(true);
         } else {
-            setName('');
-            setAddress('');
-            setIsEditing(false);
+            resetForm();
         }
     }, [enterpriseToEdit]);
 
@@ -31,9 +28,7 @@ const EnterpriseForm = ({ onEnterpriseAdded, enterpriseToEdit, onEnterpriseUpdat
             EnterpriseService.updateEnterprise(enterpriseToEdit.id, enterpriseData)
                 .then(updatedEnterprise => {
                     onEnterpriseUpdated(updatedEnterprise);
-                    setName('');
-                    setAddress('');
-                    setError(null);
+                    resetForm();
                 })
                 .catch(err => {
                     setError(err.message);
@@ -42,9 +37,7 @@ const EnterpriseForm = ({ onEnterpriseAdded, enterpriseToEdit, onEnterpriseUpdat
             EnterpriseService.addEnterprise(enterpriseData)
                 .then(addedEnterprise => {
                     onEnterpriseAdded(addedEnterprise);
-                    setName('');
-                    setAddress('');
-                    setError(null);
+                    resetForm();
                 })
                 .catch(err => {
                     setError(err.message);
@@ -52,9 +45,24 @@ const EnterpriseForm = ({ onEnterpriseAdded, enterpriseToEdit, onEnterpriseUpdat
         }
     };
 
+    const resetForm = () => {
+        setName('');
+        setAddress('');
+        setError(null);
+        setIsEditing(false);
+    };
+
+    // Si l'utilisateur est un étudiant, ne pas afficher le formulaire
+    if (userRole === 'ROLE_STUDENT') {
+        return (
+            <div className="form-container">
+                <p className="disabled-message">La création et la modification d'entreprises ne sont pas disponibles pour les comptes étudiants.</p>
+            </div>
+        );
+    }
+
     return (
         <div className="form-container">
-            <ActionTitle userRole={userRole} isEditing={isEditing} entity={'entreprise'} />
             {error && <p className="error-message">{error}</p>}
             <form onSubmit={handleSubmit}>
                 <div className="form-group">
@@ -63,7 +71,6 @@ const EnterpriseForm = ({ onEnterpriseAdded, enterpriseToEdit, onEnterpriseUpdat
                         type="text"
                         value={name}
                         onChange={(e) => setName(e.target.value)}
-                        disabled={userRole === 'ROLE_STUDENT'}
                         required
                     />
                 </div>
@@ -73,13 +80,10 @@ const EnterpriseForm = ({ onEnterpriseAdded, enterpriseToEdit, onEnterpriseUpdat
                         type="text"
                         value={address}
                         onChange={(e) => setAddress(e.target.value)}
-                        disabled={userRole === 'ROLE_STUDENT'}
                         required
                     />
                 </div>
-                <button type="submit" className="button-submit"
-                        disabled={userRole === 'ROLE_STUDENT'}
-                >
+                <button type="submit" className="button-submit">
                     {isEditing ? "Modifier" : "Ajouter"}
                 </button>
             </form>

@@ -1,10 +1,9 @@
-import React, {useEffect, useState} from 'react';
-import StageService from "./service/StageService";
-import EnterpriseService from "../enterprise/service/EnterpriseService";
+import React, { useEffect, useState } from 'react';
+import StageService from './service/StageService';
+import EnterpriseService from '../enterprise/service/EnterpriseService';
 import '../Form.css';
-import ActionTitle from "../auth/ActionTitle";
 
-const StageForm = ({onStageAdded, stageToEdit, onStageUpdated}) => {
+const StageForm = ({ onStageAdded, stageToEdit, onStageUpdated }) => {
     const userRole = localStorage.getItem('role');
     const [name, setName] = useState('');
     const [description, setDescription] = useState('');
@@ -18,12 +17,11 @@ const StageForm = ({onStageAdded, stageToEdit, onStageUpdated}) => {
         EnterpriseService.getAllEnterprises()
             .then(data => {
                 setEnterprises(data);
-                setIsFormDisabled(data.length === 0);
+                setIsFormDisabled(data.length === 0); // Grise le formulaire si aucune entreprise n'existe
             })
             .catch(() => {
                 setError("Erreur lors de la récupération des entreprises");
             });
-
 
         if (stageToEdit) {
             setName(stageToEdit.name);
@@ -31,10 +29,7 @@ const StageForm = ({onStageAdded, stageToEdit, onStageUpdated}) => {
             setEnterpriseId(stageToEdit.enterpriseId);
             setIsEditing(true);
         } else {
-            setName('');
-            setDescription('');
-            setEnterpriseId('');
-            setIsEditing(false);
+            resetForm();
         }
     }, [stageToEdit]);
 
@@ -45,11 +40,7 @@ const StageForm = ({onStageAdded, stageToEdit, onStageUpdated}) => {
             return;
         }
 
-        const stageData = {
-            name,
-            description,
-            enterpriseId
-        };
+        const stageData = { name, description, enterpriseId };
 
         if (isEditing) {
             StageService.updateStage(stageToEdit.id, stageData)
@@ -80,11 +71,24 @@ const StageForm = ({onStageAdded, stageToEdit, onStageUpdated}) => {
         setError(null);
     };
 
+    // Si l'utilisateur est un étudiant, ne pas afficher le formulaire
+    if (userRole === 'ROLE_STUDENT') {
+        return (
+            <div className="form-container">
+                <p className="disabled-message">La création et la modification de stages ne sont pas disponibles pour les comptes étudiants.</p>
+            </div>
+        );
+    }
+
     return (
         <div className="form-container">
-            <ActionTitle userRole={userRole} isEditing={isEditing} entity={'stage'}
-                isFormDisabled={isFormDisabled} />
             {error && <p className="error-message">{error}</p>}
+            {isFormDisabled && (
+                <p className="disabled-message">
+                    Veuillez d'abord ajouter une entreprise avant de pouvoir ajouter un stage.
+                </p>
+            )}
+
             <form onSubmit={handleSubmit}>
                 <div className="form-group">
                     <label>Nom du stage :</label>
@@ -92,7 +96,7 @@ const StageForm = ({onStageAdded, stageToEdit, onStageUpdated}) => {
                         type="text"
                         value={name}
                         onChange={(e) => setName(e.target.value)}
-                        disabled={userRole === 'ROLE_STUDENT' || isFormDisabled}
+                        disabled={isFormDisabled}
                         required
                     />
                 </div>
@@ -102,7 +106,7 @@ const StageForm = ({onStageAdded, stageToEdit, onStageUpdated}) => {
                         type="text"
                         value={description}
                         onChange={(e) => setDescription(e.target.value)}
-                        disabled={userRole === 'ROLE_STUDENT' || isFormDisabled}
+                        disabled={isFormDisabled}
                         required
                     />
                 </div>
@@ -111,7 +115,7 @@ const StageForm = ({onStageAdded, stageToEdit, onStageUpdated}) => {
                     <select
                         value={enterpriseId}
                         onChange={(e) => setEnterpriseId(e.target.value)}
-                        disabled={userRole === 'ROLE_STUDENT' || isFormDisabled}
+                        disabled={isFormDisabled}
                         required
                     >
                         <option value="" disabled>Choisissez une entreprise</option>
@@ -122,9 +126,7 @@ const StageForm = ({onStageAdded, stageToEdit, onStageUpdated}) => {
                         ))}
                     </select>
                 </div>
-                <button type="submit" className="button-submit"
-                        disabled={userRole === 'ROLE_STUDENT' || isFormDisabled}
-                >
+                <button type="submit" className="button-submit" disabled={isFormDisabled}>
                     {isEditing ? "Modifier" : "Ajouter"}
                 </button>
             </form>
