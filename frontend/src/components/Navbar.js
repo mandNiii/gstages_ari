@@ -1,10 +1,11 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import {useAuth} from "./auth/AuthContext";
+import { useAuth } from "./auth/AuthContext";
 
 const Navbar = () => {
-
+    const userRole = localStorage.getItem('role'); // Récupère le rôle de l'utilisateur
     const { isAuthenticated, logout } = useAuth();
+
     const handleLogout = () => {
         logout();
     };
@@ -31,20 +32,25 @@ const Navbar = () => {
                                     <Link className="nav-link" to="/stages">Stages</Link>
                                 </li>
                                 <li className="nav-item">
-                                    <Link className="nav-link" to="/enterprises">Entreprises</Link>
+                                    <Link className="nav-link" to="/enterprises">Enterprises</Link>
                                 </li>
                             </>
                         )}
                     </ul>
-                    {isAuthenticated && (
-                        <button
-                            className="btn btn-outline-light ms-auto"
-                            onClick={handleLogout}
-                        >
-                            Logout
-                        </button>
-                    )}
 
+                    {isAuthenticated && (
+                        <div className="d-flex align-items-center ms-auto">
+                            <span className="navbar-text me-3 text-white">
+                                Role: {userRole}
+                            </span>
+                            <button
+                                className="btn btn-outline-light"
+                                onClick={handleLogout}
+                            >
+                                Logout
+                            </button>
+                        </div>
+                    )}
                 </div>
             </div>
         </nav>

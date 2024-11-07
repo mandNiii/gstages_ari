@@ -59,7 +59,7 @@ const StudentList = () => {
     };
 
     if (!isAuthorized) {
-        return <p>Cette page est uniquement disponible pour les superviseurs.</p>;
+        return <h3>Cette page est uniquement disponible pour les superviseurs.</h3>;
     }
 
     if (loading) return <p>Chargement en cours...</p>;

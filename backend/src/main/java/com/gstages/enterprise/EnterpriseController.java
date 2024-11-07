@@ -1,11 +1,11 @@
 package com.gstages.enterprise;
 
 import com.gstages.exception.UnifedExceptionForFront;
-import com.gstages.mapper.DtoMapper;
 import com.gstages.stage.StageService;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -33,12 +33,14 @@ public class EnterpriseController {
     }
 
     @GetMapping
+    @PreAuthorize("hasAnyRole('ROLE_STUDENT', 'ROLE_ENTERPRISE', 'ROLE_SUPERVISOR')")
     public ResponseEntity<?> getAllEnterprises() {
         List<EnterpriseDTO> allEnterprises = enterpriseService.getAllEnterprises();
         return ResponseEntity.status(HttpStatus.OK).body(allEnterprises);
     }
 
     @GetMapping("/{id}")
+    @PreAuthorize("hasAnyRole('ROLE_STUDENT', 'ROLE_ENTERPRISE', 'ROLE_SUPERVISOR')")
     public ResponseEntity<?> getEnterpriseById(@PathVariable Long id) {
         try {
             EnterpriseDTO enterprise = enterpriseService.getEnterpriseById(id);
@@ -49,6 +51,7 @@ public class EnterpriseController {
     }
 
     @GetMapping("/stage/{id}")
+    @PreAuthorize("hasAnyRole('ROLE_STUDENT', 'ROLE_ENTERPRISE', 'ROLE_SUPERVISOR')")
     public ResponseEntity<?> getEnterprisesStagesById(@PathVariable Long id) {
         try {
             EnterpriseDTO enterprise = enterpriseService.getEnterpriseById(id);
@@ -61,7 +64,9 @@ public class EnterpriseController {
         }
     }
 
-    @GetMapping("/{id}/name") ResponseEntity<?> getEnterpriseNameById(@PathVariable Long id) {
+    @GetMapping("/{id}/name")
+    @PreAuthorize("hasAnyRole('ROLE_STUDENT', 'ROLE_ENTERPRISE', 'ROLE_SUPERVISOR')")
+    public ResponseEntity<?> getEnterpriseNameById(@PathVariable Long id) {
         try {
             EnterpriseDTO enterprise = enterpriseService.getEnterpriseById(id);
             return new ResponseEntity<>(enterprise.getName(), HttpStatus.OK);
@@ -71,6 +76,7 @@ public class EnterpriseController {
     }
 
     @PutMapping("/{id}")
+    @PreAuthorize("hasAnyRole('ROLE_ENTERPRISE', 'ROLE_SUPERVISOR')")
     public ResponseEntity<?> updateEnterprise(@PathVariable Long id, @RequestBody EnterpriseDTO enterpriseDTO) {
         try {
             EnterpriseDTO updatedEnterprise = enterpriseService.updateEnterprise(id, enterpriseDTO);
@@ -81,6 +87,7 @@ public class EnterpriseController {
     }
 
     @PostMapping
+    @PreAuthorize("hasAnyRole('ROLE_ENTERPRISE', 'ROLE_SUPERVISOR')")
     public ResponseEntity<?> addEnterprise(@RequestBody EnterpriseDTO enterpriseDTO) {
         try {
             EnterpriseDTO addedEnterprise = enterpriseService.addEnterprise(enterpriseDTO);
@@ -91,6 +98,7 @@ public class EnterpriseController {
     }
 
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasAnyRole('ROLE_ENTERPRISE', 'ROLE_SUPERVISOR')")
     public ResponseEntity<?> removeEnterpriseById(@PathVariable Long id) {
         try {
             enterpriseService.removeEnterprise(id);

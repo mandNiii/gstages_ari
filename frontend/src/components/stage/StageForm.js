@@ -9,18 +9,28 @@ const StageForm = ({ onStageAdded, stageToEdit, onStageUpdated }) => {
     const [description, setDescription] = useState('');
     const [enterpriseId, setEnterpriseId] = useState('');
     const [enterprises, setEnterprises] = useState([]);
+    const [stages, setStages] = useState([]);
     const [error, setError] = useState(null);
     const [isFormDisabled, setIsFormDisabled] = useState(false);
     const [isEditing, setIsEditing] = useState(false);
+    const [isEmptyStage, setIsEmptyStages] = useState(false);
 
     useEffect(() => {
         EnterpriseService.getAllEnterprises()
             .then(data => {
                 setEnterprises(data);
-                setIsFormDisabled(data.length === 0); // Grise le formulaire si aucune entreprise n'existe
+                setIsFormDisabled(data.length === 0);
             })
             .catch(() => {
                 setError("Erreur lors de la récupération des entreprises");
+            });
+
+        StageService.getAllStages()
+            .then(data => {
+                setIsEmptyStages(data.length === 0);
+            })
+            .catch(() => {
+                setError("Erreur lors de la récupération des stages");
             });
 
         if (stageToEdit) {
@@ -71,13 +81,23 @@ const StageForm = ({ onStageAdded, stageToEdit, onStageUpdated }) => {
         setError(null);
     };
 
-    // Si l'utilisateur est un étudiant, ne pas afficher le formulaire
+
     if (userRole === 'ROLE_STUDENT') {
-        return (
-            <div className="form-container">
-                <p className="disabled-message">La création et la modification de stages ne sont pas disponibles pour les comptes étudiants.</p>
-            </div>
-        );
+        if (isEmptyStage) {
+            return (
+                <div className="form-container">
+                    <p className="disabled-message">Aucun stage n'est disponible pour le moment.</p>
+                </div>
+            );
+        } else {
+            return (
+                <div className="form-container">
+                    <p className="disabled-message">
+                        La création et la modification de stages ne sont pas disponibles pour les comptes étudiants.
+                    </p>
+                </div>
+            );
+        }
     }
 
     return (

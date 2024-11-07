@@ -8,8 +8,16 @@ const EnterpriseForm = ({ onEnterpriseAdded, enterpriseToEdit, onEnterpriseUpdat
     const [address, setAddress] = useState('');
     const [error, setError] = useState(null);
     const [isEditing, setIsEditing] = useState(false);
+    const [isEnterpriseEmpty, setIsEnterpriseEmpty] = useState(false);
 
     useEffect(() => {
+        EnterpriseService.getAllEnterprises()
+            .then(data => {
+                setIsEnterpriseEmpty(data.length === 0);
+            })
+            .catch(() => {
+                setError("Erreur lors de la récupération des entreprises");
+            });
         if (enterpriseToEdit) {
             setName(enterpriseToEdit.name);
             setAddress(enterpriseToEdit.address);
@@ -52,13 +60,22 @@ const EnterpriseForm = ({ onEnterpriseAdded, enterpriseToEdit, onEnterpriseUpdat
         setIsEditing(false);
     };
 
-    // Si l'utilisateur est un étudiant, ne pas afficher le formulaire
     if (userRole === 'ROLE_STUDENT') {
-        return (
-            <div className="form-container">
-                <p className="disabled-message">La création et la modification d'entreprises ne sont pas disponibles pour les comptes étudiants.</p>
-            </div>
-        );
+        if (isEnterpriseEmpty) {
+            return (
+                <div className="form-container">
+                    <p className="disabled-message">Aucune entreprise n'est disponible pour le moment.</p>
+                </div>
+            );
+        } else {
+            return (
+                <div className="form-container">
+                    <p className="disabled-message">
+                        La création et la modification d'entreprises ne sont pas disponibles pour les comptes étudiants.
+                    </p>
+                </div>
+            );
+        }
     }
 
     return (
