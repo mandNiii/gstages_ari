@@ -71,6 +71,7 @@ const StageList = () => {
     };
 
     if (loading) return <p>Chargement en cours...</p>;
+
     if (error) return <p>{error}</p>;
 
     return (

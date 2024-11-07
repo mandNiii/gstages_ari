@@ -9,7 +9,6 @@ const StageForm = ({ onStageAdded, stageToEdit, onStageUpdated }) => {
     const [description, setDescription] = useState('');
     const [enterpriseId, setEnterpriseId] = useState('');
     const [enterprises, setEnterprises] = useState([]);
-    const [stages, setStages] = useState([]);
     const [error, setError] = useState(null);
     const [isFormDisabled, setIsFormDisabled] = useState(false);
     const [isEditing, setIsEditing] = useState(false);
