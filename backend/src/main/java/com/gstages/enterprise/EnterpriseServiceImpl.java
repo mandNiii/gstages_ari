@@ -17,16 +17,19 @@ public class EnterpriseServiceImpl implements EnterpriseService {
 
     private final StageRepository stageRepository;
 
-    public EnterpriseServiceImpl(EnterpriseRepository enterpriseRepository, StageRepository stageRepository) {
+    private final DtoMapper dtoMapper;
+
+    public EnterpriseServiceImpl(EnterpriseRepository enterpriseRepository, StageRepository stageRepository, DtoMapper dtoMapper) {
         this.enterpriseRepository = enterpriseRepository;
         this.stageRepository = stageRepository;
+        this.dtoMapper = dtoMapper;
     }
 
     @Override
     public List<EnterpriseDTO> getAllEnterprises() {
         List<Enterprise> enterprises = enterpriseRepository.findAll();
         return enterprises.stream()
-                .map(DtoMapper.INSTANCE::enterpriseToEnterpriseDTO)
+                .map(dtoMapper::enterpriseToEnterpriseDTO)
                 .collect(Collectors.toList());
     }
 
@@ -35,9 +38,9 @@ public class EnterpriseServiceImpl implements EnterpriseService {
         if (doesEnterpriseExist(enterpriseDTO.getName(), enterpriseDTO.getAddress())) {
             throw new UnifedExceptionForFront("Une entreprise avec le même nom et la même addresse existe déjà");
         }
-        Enterprise enterprise = DtoMapper.INSTANCE.enterpriseDTOToEnterprise(enterpriseDTO);
+        Enterprise enterprise = dtoMapper.enterpriseDTOToEnterprise(enterpriseDTO);
         Enterprise savedEnterprise = enterpriseRepository.save(enterprise);
-        return DtoMapper.INSTANCE.enterpriseToEnterpriseDTO(savedEnterprise);
+        return dtoMapper.enterpriseToEnterpriseDTO(savedEnterprise);
     }
 
     @Override
@@ -46,7 +49,7 @@ public class EnterpriseServiceImpl implements EnterpriseService {
             throw new EntityNotFoundException(String.format("L'entreprise {%s} n'existe pas", id));
         }
         Enterprise enterprise = enterpriseRepository.getReferenceById(id);
-        return DtoMapper.INSTANCE.enterpriseToEnterpriseDTO(enterprise);
+        return dtoMapper.enterpriseToEnterpriseDTO(enterprise);
     }
 
     @Override
@@ -54,15 +57,15 @@ public class EnterpriseServiceImpl implements EnterpriseService {
         if (!enterpriseRepository.existsById(id)) {
             throw new EntityNotFoundException(String.format("L'entreprise {%s} n'existe pas", enterpriseDTO.getId()));
         }
-        EnterpriseDTO newEnterprise = DtoMapper.INSTANCE.enterpriseToEnterpriseDTO(enterpriseRepository.getReferenceById(id));
+        EnterpriseDTO newEnterprise = dtoMapper.enterpriseToEnterpriseDTO(enterpriseRepository.getReferenceById(id));
         newEnterprise.setAddress(enterpriseDTO.getAddress());
         newEnterprise.setName(enterpriseDTO.getName());
         newEnterprise.getStages().forEach(stageId -> {
                 Stage stage = stageRepository.getReferenceById(stageId);
-                stage.setEnterprise(DtoMapper.INSTANCE.enterpriseDTOToEnterprise(newEnterprise));
+                stage.setEnterprise(dtoMapper.enterpriseDTOToEnterprise(newEnterprise));
                 stageRepository.save(stage);
             });
-        enterpriseRepository.save(DtoMapper.INSTANCE.enterpriseDTOToEnterprise(newEnterprise));
+        enterpriseRepository.save(dtoMapper.enterpriseDTOToEnterprise(newEnterprise));
         return newEnterprise;
     }
 

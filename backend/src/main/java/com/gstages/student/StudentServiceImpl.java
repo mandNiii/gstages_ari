@@ -13,15 +13,18 @@ public class StudentServiceImpl implements StudentService {
 
     private final StudentRepository studentRepository;
 
-    public StudentServiceImpl(StudentRepository studentRepository) {
+    private final DtoMapper dtoMapper;
+
+    public StudentServiceImpl(StudentRepository studentRepository, DtoMapper dtoMapper) {
         this.studentRepository = studentRepository;
+        this.dtoMapper = dtoMapper;
     }
 
     @Override
     public List<StudentDTO> getAllStudents() {
         List<Student> students = studentRepository.findAll();
         return students.stream()
-                .map(DtoMapper.INSTANCE::studentToStudentDTO)
+                .map(dtoMapper::studentToStudentDTO)
                 .collect(Collectors.toList());
     }
 
@@ -29,9 +32,9 @@ public class StudentServiceImpl implements StudentService {
     @Override
     public StudentDTO addStudent(StudentDTO studentDTO) {
         try {
-            Student student = DtoMapper.INSTANCE.studentDTOToStudent(studentDTO);
+            Student student = dtoMapper.studentDTOToStudent(studentDTO);
             Student savedStudent = studentRepository.save(student);
-            return DtoMapper.INSTANCE.studentToStudentDTO(savedStudent);
+            return dtoMapper.studentToStudentDTO(savedStudent);
         } catch (Exception e) {
             throw new UnifedExceptionForFront("Une erreur s'est produite lors de l'ajout de l'étudiant");
         }
@@ -43,7 +46,7 @@ public class StudentServiceImpl implements StudentService {
             throw new EntityNotFoundException(String.format("L'étudiant {%s} n'existe pas", id));
         }
         Student student = studentRepository.getReferenceById(id);
-        return DtoMapper.INSTANCE.studentToStudentDTO(student);
+        return dtoMapper.studentToStudentDTO(student);
     }
 
     @Override
@@ -55,7 +58,7 @@ public class StudentServiceImpl implements StudentService {
         updatedStudent.setFirstName(studentDto.getFirstName());
         updatedStudent.setLastName(studentDto.getLastName());
         studentRepository.save(updatedStudent);
-        return DtoMapper.INSTANCE.studentToStudentDTO(updatedStudent);
+        return dtoMapper.studentToStudentDTO(updatedStudent);
     }
 
     @Override

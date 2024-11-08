@@ -18,16 +18,19 @@ public class StageServiceImpl implements StageService {
 
     private final EnterpriseRepository enterpriseRepository;
 
-    public StageServiceImpl(StageRepository stageRepository, EnterpriseRepository enterpriseRepository) {
+    private final DtoMapper dtoMapper;
+
+    public StageServiceImpl(StageRepository stageRepository, EnterpriseRepository enterpriseRepository, DtoMapper dtoMapper) {
         this.stageRepository = stageRepository;
         this.enterpriseRepository = enterpriseRepository;
+        this.dtoMapper = dtoMapper;
     }
 
     @Override
     public List<StageDTO> getAllStages() {
         List<Stage> stages = stageRepository.findAll();
         return stages.stream()
-                .map(DtoMapper.INSTANCE::stageToStageDTO)
+                .map(dtoMapper::stageToStageDTO)
                 .collect(Collectors.toList());
     }
 
@@ -36,9 +39,9 @@ public class StageServiceImpl implements StageService {
         if (doesStageExist(stageDTO.getName(), stageDTO.getDescription())) {
             throw new UnifedExceptionForFront("Un stage avec le même nom et description existe déjà");
         }
-        Stage stage = DtoMapper.INSTANCE.stageDTOToStage(stageDTO);
+        Stage stage = dtoMapper.stageDTOToStage(stageDTO);
         Stage savedStage = stageRepository.save(stage);
-        return DtoMapper.INSTANCE.stageToStageDTO(savedStage);
+        return dtoMapper.stageToStageDTO(savedStage);
     }
 
     @Override
@@ -47,7 +50,7 @@ public class StageServiceImpl implements StageService {
             throw new EntityNotFoundException(String.format("Le stage {%s} n'existe pas", id));
         }
         Stage stage = stageRepository.getReferenceById(id);
-        return DtoMapper.INSTANCE.stageToStageDTO(stage);
+        return dtoMapper.stageToStageDTO(stage);
     }
 
     @Override
@@ -62,7 +65,7 @@ public class StageServiceImpl implements StageService {
         newEnterprise.addStage(newStage);
         newStage.setEnterprise(enterpriseRepository.getReferenceById(stageDTO.getEnterpriseId()));
         enterpriseRepository.save(newEnterprise);
-        return DtoMapper.INSTANCE.stageToStageDTO(newStage);
+        return dtoMapper.stageToStageDTO(newStage);
     }
 
     @Override

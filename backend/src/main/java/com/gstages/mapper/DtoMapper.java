@@ -15,10 +15,8 @@ import org.mapstruct.factory.Mappers;
 import java.util.List;
 import java.util.stream.Collectors;
 
-@Mapper
+@Mapper(componentModel = "spring")
 public interface DtoMapper {
-
-    DtoMapper INSTANCE = Mappers.getMapper(DtoMapper.class);
 
     @Mapping(source = "enterprise.id", target = "enterpriseId")
     StageDTO stageToStageDTO(Stage stage);
