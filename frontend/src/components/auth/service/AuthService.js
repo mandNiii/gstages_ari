@@ -21,6 +21,16 @@ const login = async (email, password) => {
     }
 };
 
+const isTokenValid = async (token) => {
+    try {
+        const response = await axios.post(`${API_URL}/validate-token`, token);
+        return response.data;
+    } catch (error) {
+        return false;
+    }
+};
+
+
 const isAuthenticated = () => {
     return localStorage.getItem('token') !== null;
 };
